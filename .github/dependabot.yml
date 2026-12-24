@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/client", "/server", "/barbershop", "/bizos", "/flipai"]
+    schedule: { interval: weekly, day: sunday }
+    open-pull-requests-limit: 3
+    groups:
+      safe-updates:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }

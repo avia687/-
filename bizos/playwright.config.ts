@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 // E2E against a production build with a seeded throwaway DB. Uses the
-// pre-installed Chromium (PLAYWRIGHT_BROWSERS_PATH) — no browser download.
+// pre-installed Chromium when there is one, otherwise Playwright's own.
+const CHROMIUM = "/opt/pw-browsers/chromium";
 const PORT = 3210;
 
 export default defineConfig({
@@ -14,7 +16,7 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     locale: "he-IL",
     ...devices["Desktop Chrome"],
-    launchOptions: { executablePath: "/opt/pw-browsers/chromium" },
+    launchOptions: existsSync(CHROMIUM) ? { executablePath: CHROMIUM } : {},
   },
   webServer: {
     command: `bash -c "DATABASE_URL=file:./e2e.db npx prisma db push --skip-generate --accept-data-loss && DATABASE_URL=file:./e2e.db npx tsx prisma/seed.ts && DATABASE_URL=file:./e2e.db npx next start -p ${PORT}"`,
