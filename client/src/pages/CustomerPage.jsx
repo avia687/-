@@ -103,6 +103,10 @@ function calcToastPrice(sel) {
   return 26 + Math.max(0, sel.filter(id => id !== 'spicy').length - 1) * 2;
 }
 
+function localOrderId() {
+  return String(Date.now() % 1000000).padStart(6, '0');
+}
+
 export default function CustomerPage() {
   const [modal,      setModal]      = useState(null);
   const [toastSel,   setToastSel]   = useState([]);
@@ -170,6 +174,12 @@ export default function CustomerPage() {
           payment
         })
       });
+      if (res.status === 404) {
+        // אין שרת הזמנות בפריסה הזאת: ההזמנה נשלחת לשף בוואטסאפ מהמסך הבא
+        setOrderId(localOrderId());
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setOrderId(data.orderId);
     } catch { setError('שגיאה בשליחה, נסה שוב'); }
