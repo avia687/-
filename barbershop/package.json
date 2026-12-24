@@ -14,7 +14,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^11.18.2",
     "gsap": "^3.15.0",
-    "lucide-react": "^0.460.0",
+    "lucide-react": "^1.94.0",
     "next": "^14.2.33",
     "nodemailer": "^6.10.1",
     "react": "^18",
