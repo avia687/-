@@ -18,13 +18,16 @@ export default function ChefPage() {
   const [orders,     setOrders]     = useState([]);
   const [completing, setCompleting] = useState(null);
   const [tick,       setTick]       = useState(0);
+  const [offline,    setOffline]    = useState(false);
 
   async function fetchOrders() {
     try {
       const res  = await fetch('/api/orders');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setOrders(data);
-    } catch { /* silent */ }
+      setOffline(false);
+    } catch { setOffline(true); }
   }
 
   useEffect(() => {
@@ -65,9 +68,9 @@ export default function ChefPage() {
       <main className="chef-main">
         {orders.length === 0 ? (
           <div className="chef-empty">
-            <span className="chef-empty-icon">✓</span>
-            <p className="chef-empty-text">אין הזמנות ממתינות</p>
-            <p className="chef-empty-note">עדכון אוטומטי...</p>
+            <span className="chef-empty-icon">{offline ? '!' : '✓'}</span>
+            <p className="chef-empty-text">{offline ? 'הלוח לא מחובר לשרת ההזמנות' : 'אין הזמנות ממתינות'}</p>
+            <p className="chef-empty-note">{offline ? 'הזמנות חדשות מגיעות בוואטסאפ' : 'עדכון אוטומטי...'}</p>
           </div>
         ) : (
           <div className="chef-list">
