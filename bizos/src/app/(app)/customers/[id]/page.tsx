@@ -9,7 +9,8 @@ import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-export default async function CustomerDetail({ params }: { params: { id: string } }) {
+export default async function CustomerDetail({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   const tenant = await requireTenant();
   const org = tenant.organizationId;
   const profile = await prisma.businessProfile.findUnique({ where: { organizationId: org } });

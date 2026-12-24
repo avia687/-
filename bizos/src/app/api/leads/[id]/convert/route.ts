@@ -8,7 +8,8 @@ import { assertWithinLimit } from "@/lib/subscription";
 // Converts a lead into a customer: creates (or reuses) a Customer from the
 // lead's contact details, links the lead, and marks it won. Idempotent — a lead
 // already linked to a customer returns that customer.
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("customers:write");
     const lead = await prisma.lead.findFirst({

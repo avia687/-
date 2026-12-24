@@ -19,7 +19,8 @@ const updateSchema = z.object({
   notes: z.string().max(2000).nullish(),
 });
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("jobs:write");
     const existing = await prisma.job.findFirst({
@@ -53,7 +54,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   }
 }
 
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("jobs:write");
     const existing = await prisma.job.findFirst({
