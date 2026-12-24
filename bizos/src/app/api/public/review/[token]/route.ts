@@ -9,7 +9,8 @@ const schema = z.object({
   comment: z.string().max(1000).optional(),
 });
 
-export async function POST(req: Request, { params }: { params: { token: string } }) {
+export async function POST(req: Request, { params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   try {
     const { rating, comment } = schema.parse(await req.json());
     const review = await prisma.review.findUnique({ where: { publicToken: params.token } });

@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -9,7 +10,8 @@ import { Card, CardContent } from "@/components/ui/primitives";
 import { api } from "@/lib/client";
 import { Users } from "lucide-react";
 
-export default function JoinPage({ params }: { params: { token: string } }) {
+export default function JoinPage({ params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = use(paramsPromise);
   const router = useRouter();
   const { status } = useSession();
   const [error, setError] = React.useState("");

@@ -16,10 +16,11 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { range?: string };
+  searchParams: Promise<{ range?: string }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const tenant = await requireTenant();
   const org = tenant.organizationId;
   const profile = await prisma.businessProfile.findUnique({ where: { organizationId: org } });
