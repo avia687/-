@@ -3,7 +3,8 @@ name: Quality gate
 on:
   pull_request:
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -57,7 +58,8 @@ jobs:
       - run: npx prisma generate
       - run: npm run typecheck
       - run: npm test
-      - run: npx next build
+      # Second try: the build downloads Google Fonts, which fails now and then.
+      - run: npx next build || npx next build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
 
@@ -76,7 +78,8 @@ jobs:
       - run: npm ci
       - run: npx prisma generate
       - run: npm run typecheck
-      - run: npx next build
+      # Second try: the build downloads Google Fonts, which fails now and then.
+      - run: npx next build || npx next build
 
   barbershop:
     runs-on: ubuntu-latest
@@ -89,7 +92,7 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: barbershop/package-lock.json }
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build
+      - run: npm run build || npm run build
 
   gate:
     name: Ready to publish
