@@ -11,18 +11,18 @@ export function MarketingHeader() {
       <div className="container flex h-16 items-center justify-between">
         <Logo />
         <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
-          <a href="/#features" className="transition-colors hover:text-foreground">
+          <Link href="/#features" className="transition-colors hover:text-foreground">
             יכולות
-          </a>
-          <a href="/#how" className="transition-colors hover:text-foreground">
+          </Link>
+          <Link href="/#how" className="transition-colors hover:text-foreground">
             איך זה עובד
-          </a>
+          </Link>
           <Link href="/pricing" className="transition-colors hover:text-foreground">
             מחירים
           </Link>
-          <a href="/#faq" className="transition-colors hover:text-foreground">
+          <Link href="/#faq" className="transition-colors hover:text-foreground">
             שאלות נפוצות
-          </a>
+          </Link>
         </nav>
         <div className="flex items-center gap-1.5">
           <ThemeToggle />

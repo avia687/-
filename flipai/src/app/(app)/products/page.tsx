@@ -21,10 +21,11 @@ type SearchParams = {
 };
 
 export default async function ProductsPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: SearchParams;
+  searchParams: Promise<SearchParams>;
 }) {
+  const searchParams = await searchParamsPromise;
   const session = await auth();
   const userId = session!.user.id;
 

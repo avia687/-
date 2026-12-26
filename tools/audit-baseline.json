@@ -4,17 +4,5 @@
       "name": "vite",
       "until": "2027-01-31"
     }
-  ],
-  "barbershop": [
-    {
-      "name": "next",
-      "until": "2027-01-31"
-    }
-  ],
-  "flipai": [
-    {
-      "name": "next",
-      "until": "2027-01-31"
-    }
   ]
 }

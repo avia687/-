@@ -21,9 +21,9 @@ export function MarketingFooter() {
           <Link href="/signup" className="hover:text-foreground">
             הרשמה
           </Link>
-          <a href="/#faq" className="hover:text-foreground">
+          <Link href="/#faq" className="hover:text-foreground">
             שאלות נפוצות
-          </a>
+          </Link>
         </nav>
       </div>
     </footer>
