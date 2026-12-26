@@ -29,7 +29,7 @@ export function ProductRow({ product }: { product: ProductSummary }) {
   return (
     <Link
       href={`/products/${product.id}`}
-      className="group flex items-center gap-3 rounded-xl border bg-card p-3 transition-all hover:shadow-card"
+      className="group flex items-center gap-3 rounded-md border bg-card p-3 transition-all hover:shadow-card"
     >
       <Thumb url={product.imageUrl} className="h-14 w-14" />
       <div className="min-w-0 flex-1">
@@ -78,7 +78,7 @@ export function ProductGridCard({
     >
       <Link
         href={`/products/${product.id}`}
-        className="group block overflow-hidden rounded-xl border bg-card transition-all hover:shadow-card"
+        className="group block overflow-hidden rounded-md border bg-card transition-all hover:shadow-card"
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <Thumb url={product.imageUrl} className="h-full w-full rounded-none" />

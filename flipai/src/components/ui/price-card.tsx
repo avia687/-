@@ -45,7 +45,7 @@ export function PriceTierCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.06 }}
       className={cn(
-        "relative rounded-xl border p-4 text-center transition-colors",
+        "relative rounded-md border p-4 text-center transition-colors",
         featured
           ? "border-primary bg-accent/60 shadow-accent"
           : "bg-card",
@@ -62,7 +62,7 @@ export function PriceTierCard({
         {c.icon}
         {c.label}
       </div>
-      <div className="num font-display text-2xl font-extrabold tracking-tight">
+      <div className="num font-display text-2xl font-bold tracking-tight">
         {formatILS(value)}
       </div>
       <div className="mt-1 text-xs text-muted-foreground">{c.hint}</div>

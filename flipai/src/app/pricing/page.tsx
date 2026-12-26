@@ -18,7 +18,7 @@ export default function PricingPage() {
         <section className="relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
           <div className="container relative pt-16 text-center">
-            <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
               תמחור פשוט ושקוף
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">

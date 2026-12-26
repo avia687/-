@@ -7,7 +7,7 @@ export default function NotFound() {
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
       <Logo />
       <div>
-        <p className="font-display text-6xl font-extrabold tracking-tight text-primary">
+        <p className="font-display text-6xl font-bold tracking-tight text-primary">
           404
         </p>
         <h1 className="mt-2 font-display text-2xl font-bold">הדף לא נמצא</h1>

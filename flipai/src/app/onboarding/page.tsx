@@ -87,7 +87,7 @@ export default function OnboardingPage() {
 
           {step === 0 && (
             <div className="animate-fade-in text-center">
-              <h1 className="font-display text-2xl font-extrabold tracking-tight">
+              <h1 className="font-display text-2xl font-bold tracking-tight">
                 מה בעיקר תמכרו?
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -102,7 +102,7 @@ export default function OnboardingPage() {
                       setTimeout(() => setStep(1), 150);
                     }}
                     className={cn(
-                      "flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-sm font-medium transition-all hover:border-primary/50 hover:shadow-card",
+                      "flex flex-col items-center gap-2 rounded-md border bg-card p-4 text-sm font-medium transition-all hover:border-primary/50 hover:shadow-card",
                       category === c.id && "border-primary bg-accent/60",
                     )}
                   >
@@ -125,7 +125,7 @@ export default function OnboardingPage() {
 
           {step === 1 && (
             <div className="animate-fade-in text-center">
-              <h1 className="font-display text-2xl font-extrabold tracking-tight">
+              <h1 className="font-display text-2xl font-bold tracking-tight">
                 כל כמה זמן אתם מוכרים?
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -141,7 +141,7 @@ export default function OnboardingPage() {
                     }}
                     disabled={loading}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl border bg-card p-4 text-start transition-all hover:border-primary/50 hover:shadow-card disabled:opacity-60",
+                      "flex items-center gap-3 rounded-md border bg-card p-4 text-start transition-all hover:border-primary/50 hover:shadow-card disabled:opacity-60",
                       frequency === f.id && "border-primary bg-accent/60",
                     )}
                   >

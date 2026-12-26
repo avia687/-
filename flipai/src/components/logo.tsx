@@ -1,29 +1,23 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+/** A price tag with a punched hole: the product's one shape. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <span
-      className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-accent",
-        className,
-      )}
+      className={cn("inline-flex h-9 w-9 items-center justify-center", className)}
       aria-hidden
     >
-      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+      <svg viewBox="0 0 32 32" className="h-8 w-8">
         <path
-          d="M7 4h10a1 1 0 0 1 1 1v3H6V5a1 1 0 0 1 1-1Z"
-          fill="currentColor"
-          opacity="0.55"
+          d="M4 9.5 9.5 4H26a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H9.5L4 22.5Z"
+          fill="hsl(var(--primary))"
         />
+        <circle cx="10" cy="16" r="2.2" fill="hsl(var(--background))" />
         <path
-          d="M6 10h12l-1.2 8.2A2 2 0 0 1 14.8 20H9.2a2 2 0 0 1-2-1.8L6 10Z"
-          fill="currentColor"
-        />
-        <path
-          d="m10.5 12.5 3 3m0-3-3 3"
-          stroke="hsl(var(--primary))"
-          strokeWidth="1.5"
+          d="M15 12h8M15 16h6M15 20h8"
+          stroke="hsl(var(--primary-foreground))"
+          strokeWidth="1.8"
           strokeLinecap="round"
         />
       </svg>
@@ -41,13 +35,10 @@ export function Logo({
   withText?: boolean;
 }) {
   return (
-    <Link
-      href={href}
-      className={cn("inline-flex items-center gap-2.5", className)}
-    >
+    <Link href={href} className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark />
       {withText && (
-        <span className="font-display text-lg font-extrabold tracking-tight">
+        <span className="text-lg font-bold tracking-tight" dir="ltr">
           Flip<span className="text-primary">AI</span>
         </span>
       )}

@@ -2,7 +2,6 @@
 
 import { Check } from "lucide-react";
 import { cn, formatILS } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 
 export function PricingCard({
   name,
@@ -24,23 +23,23 @@ export function PricingCard({
   return (
     <div
       className={cn(
-        "relative flex flex-col rounded-2xl border p-6 transition-all",
+        "relative flex flex-col rounded-md border p-6",
         featured
-          ? "border-primary bg-card shadow-lift ring-1 ring-primary/30 md:-mt-3 md:mb-3 md:scale-[1.03]"
-          : "bg-card shadow-soft",
+          ? "border-foreground bg-card shadow-lift"
+          : "bg-card",
       )}
     >
       {featured && (
-        <div className="absolute -top-3 right-6">
-          <Badge variant="primary" className="shadow-accent">
+        <div className="absolute -top-3 start-6">
+          <span className="sticker inline-block rounded-sm px-2.5 py-1 text-xs font-bold">
             הכי פופולרי
-          </Badge>
+          </span>
         </div>
       )}
       <h3 className="font-display text-xl font-bold tracking-tight">{name}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{tagline}</p>
       <div className="mt-4 flex items-end gap-1">
-        <span className="num font-display text-4xl font-extrabold tracking-tight">
+        <span className="num text-4xl font-bold tracking-tight">
           {price === 0 ? "חינם" : formatILS(price)}
         </span>
         {price !== 0 && (
@@ -53,7 +52,7 @@ export function PricingCard({
           <li key={f} className="flex items-start gap-2.5 text-sm">
             <span
               className={cn(
-                "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-sm",
                 featured ? "bg-primary text-primary-foreground" : "bg-accent text-primary",
               )}
             >

@@ -107,7 +107,7 @@ export function NegotiationAssistant({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="flex flex-col rounded-xl border bg-background p-3"
+                className="flex flex-col rounded-md border bg-background p-3"
               >
                 <div className="mb-2 flex items-center justify-between">
                   <span className={cn("inline-flex items-center gap-1.5 text-sm font-semibold", tone.cls)}>

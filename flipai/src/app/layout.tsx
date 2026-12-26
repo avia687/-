@@ -1,18 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Heebo, Rubik } from "next/font/google";
+import { IBM_Plex_Sans_Hebrew } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
-const heebo = Heebo({
+// One family for UI, prices and headlines: IBM Plex Sans Hebrew reads like a
+// well-set price list and keeps figures tabular.
+const plex = IBM_Plex_Sans_Hebrew({
   subsets: ["hebrew", "latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const rubik = Rubik({
-  subsets: ["hebrew", "latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-display",
   display: "swap",
 });
 
@@ -56,8 +52,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e18" },
+    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
+    { media: "(prefers-color-scheme: dark)", color: "#101114" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -73,7 +69,7 @@ export default function RootLayout({
       lang="he"
       dir="rtl"
       suppressHydrationWarning
-      className={`${heebo.variable} ${rubik.variable}`}
+      className={plex.variable}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <Providers>{children}</Providers>

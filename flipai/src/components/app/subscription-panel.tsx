@@ -87,7 +87,7 @@ export function SubscriptionPanel({
           </div>
         )}
 
-        <div className="mt-4 rounded-xl border bg-background p-4">
+        <div className="mt-4 rounded-md border bg-background p-4">
           <div className="flex items-center justify-between">
             <span className="font-semibold">מסלול {current.name}</span>
             <span className="num font-display font-bold">
