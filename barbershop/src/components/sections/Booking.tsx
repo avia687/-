@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { HairLines } from "@/components/effects/HairLines";
 import { useBooking } from "@/components/sections/booking/BookingContext";
 import { Stepper, stepLabels } from "@/components/sections/booking/Stepper";
 import { Summary } from "@/components/sections/booking/Summary";
@@ -111,7 +110,8 @@ export function Booking() {
     if (draft.name.trim().length < 2) next.name = "יש להזין שם מלא";
     const phone = draft.phone.replace(/[\s-]/g, "");
     if (!/^0(5\d|[2-489])\d{7}$/.test(phone)) next.phone = "מספר טלפון לא תקין";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim()))
+    const email = draft.email.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       next.email = "כתובת אימייל לא תקינה";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -155,24 +155,18 @@ export function Booking() {
   return (
     <section
       id="booking"
-      className="relative overflow-hidden py-24 md:py-32"
+      className="scroll-mt-16 border-y border-border bg-card/40 py-20 md:py-32"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_0%,#141418_0%,#0c0c0e_60%)]" />
-      <HairLines className="opacity-30" count={16} opacity={0.3} />
-
       <div className="container-edge relative">
         <SectionHeading
+          index="04"
           eyebrow="קביעת תור"
-          title={
-            <>
-              הזמן את <span className="text-gold-gradient">החוויה</span> שלך
-            </>
-          }
-          description="תהליך הזמנה פשוט ומהיר ב-5 שלבים. בחר/י שירות, ספר, מועד — וזהו."
+          title="תור בחמישה צעדים"
+          description="שירות, ספר, יום, שעה ושם עם טלפון. אישור מגיע מיד על המסך."
         />
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-[1fr_340px]">
-          <div className="glass rounded-3xl p-6 sm:p-8">
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_320px]">
+          <div className="rounded border border-border bg-background p-5 sm:p-8">
             {confirmed ? (
               <Confirmation
                 booking={confirmed.booking}
@@ -184,7 +178,7 @@ export function Booking() {
                 <Stepper current={step} maxReached={maxReached} onSelect={goTo} />
 
                 <div className="mt-8">
-                  <h3 className="mb-5 font-display text-xl font-semibold">
+                  <h3 className="mb-5 font-display text-3xl">
                     {stepTitles[step]}
                   </h3>
 
@@ -193,10 +187,17 @@ export function Booking() {
                       <motion.div
                         key={step}
                         custom={direction}
-                        initial={{ opacity: 0, x: direction * 40 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: direction * -40 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        initial={{ opacity: 0, x: direction * -24 }}
+                        animate={{
+                          opacity: 1,
+                          x: 0,
+                          transition: { duration: 0.3, ease: [0.05, 0.7, 0.1, 1] },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          x: direction * 24,
+                          transition: { duration: 0.2, ease: [0.3, 0, 0.8, 0.15] },
+                        }}
                       >
                         {step === 0 && (
                           <ServiceStep
@@ -250,7 +251,7 @@ export function Booking() {
                   </div>
 
                   {submitError ? (
-                    <p className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-sm text-destructive">
+                    <p className="mt-4 rounded border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-sm text-destructive">
                       {submitError}
                     </p>
                   ) : null}

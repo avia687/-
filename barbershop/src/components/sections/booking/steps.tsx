@@ -4,7 +4,6 @@ import * as React from "react";
 import { Check, Clock, Loader2, CalendarX, AlertCircle } from "lucide-react";
 import { SmartImage } from "@/components/shared/SmartImage";
 import { Input, Label, Textarea } from "@/components/ui/input";
-import { StarRating } from "@/components/shared/StarRating";
 import { services } from "@/data/services";
 import { team } from "@/data/team";
 import { upcomingDays } from "@/lib/slots";
@@ -30,18 +29,18 @@ export function ServiceStep({
             onClick={() => onSelect(s.id)}
             aria-pressed={selected}
             className={cn(
-              "flex items-center gap-4 rounded-xl border p-4 text-right transition-all duration-300",
+              "flex items-center gap-4 rounded border p-4 text-right transition-all duration-300",
               selected
                 ? "border-primary bg-primary/10 shadow-gold"
-                : "border-white/10 hover:border-primary/40 hover:bg-white/5",
+                : "border-border hover:border-primary/40 hover:bg-white/5",
             )}
           >
             <span
               className={cn(
-                "grid size-11 shrink-0 place-items-center rounded-xl border transition-colors",
+                "grid size-11 shrink-0 place-items-center rounded border transition-colors",
                 selected
                   ? "border-primary/50 bg-primary/15 text-primary"
-                  : "border-white/10 text-primary",
+                  : "border-border text-primary",
               )}
             >
               <s.icon className="size-5" />
@@ -53,7 +52,7 @@ export function ServiceStep({
                 {s.durationMin} דק׳
               </span>
             </span>
-            <span className="font-display font-bold text-gold-gradient">
+            <span className="tnum font-display text-xl text-primary">
               {formatPrice(s.price)}
             </span>
           </button>
@@ -83,13 +82,13 @@ export function BarberStep({
             onClick={() => onSelect(b.id)}
             aria-pressed={selected}
             className={cn(
-              "flex items-center gap-4 rounded-xl border p-3 text-right transition-all duration-300",
+              "flex items-center gap-4 rounded border p-3 text-right transition-all duration-300",
               selected
                 ? "border-primary bg-primary/10 shadow-gold"
-                : "border-white/10 hover:border-primary/40 hover:bg-white/5",
+                : "border-border hover:border-primary/40 hover:bg-white/5",
             )}
           >
-            <span className="relative size-12 shrink-0 overflow-hidden rounded-full border border-white/10">
+            <span className="relative size-12 shrink-0 overflow-hidden rounded-full border border-border">
               {isAny ? (
                 <span className="grid h-full w-full place-items-center bg-primary/10 text-primary">
                   <Check className="size-5" />
@@ -108,7 +107,9 @@ export function BarberStep({
               <span className="text-xs text-muted-foreground">{b.role}</span>
             </span>
             {!isAny ? (
-              <StarRating value={b.rating} size={12} />
+              <span className="tnum text-xs text-muted-foreground">
+                {b.experienceYears} שנ׳
+              </span>
             ) : null}
           </button>
         );
@@ -144,14 +145,14 @@ export function DateStep({
             onClick={() => onSelect(key)}
             aria-pressed={selected}
             className={cn(
-              "flex flex-col items-center gap-0.5 rounded-xl border py-3 transition-all duration-300",
+              "flex flex-col items-center gap-0.5 rounded border py-3 transition-all duration-300",
               selected
                 ? "border-primary bg-primary/10 shadow-gold"
-                : "border-white/10 hover:border-primary/40 hover:bg-white/5",
+                : "border-border hover:border-primary/40 hover:bg-white/5",
             )}
           >
             <span className="text-xs text-muted-foreground">{weekday}</span>
-            <span className="font-display text-xl font-bold">{dayNum}</span>
+            <span className="tnum font-display text-2xl">{dayNum}</span>
             <span className="text-[10px] text-muted-foreground">{month}</span>
           </button>
         );
@@ -211,10 +212,10 @@ export function TimeStep({
             onClick={() => onSelect(t)}
             aria-pressed={selected}
             className={cn(
-              "rounded-xl border py-2.5 text-sm font-medium tabular-nums transition-all duration-300",
+              "rounded border py-2.5 text-sm font-medium tabular-nums transition-all duration-300",
               selected
                 ? "border-transparent bg-gold-gradient text-primary-foreground shadow-gold"
-                : "border-white/10 hover:border-primary/40 hover:bg-white/5",
+                : "border-border hover:border-primary/40 hover:bg-white/5",
             )}
           >
             {t}
@@ -263,7 +264,7 @@ export function DetailsStep({
             aria-invalid={Boolean(errors.phone)}
           />
         </Field>
-        <Field label="אימייל" error={errors.email} htmlFor="bk-email">
+        <Field label="אימייל (לא חובה, לאישור במייל)" error={errors.email} htmlFor="bk-email">
           <Input
             id="bk-email"
             type="email"

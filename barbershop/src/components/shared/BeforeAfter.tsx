@@ -25,51 +25,48 @@ export function BeforeAfter({
 }: BeforeAfterProps) {
   const [value, setValue] = React.useState(50);
 
+  // RTL: "before" sits at the start (right), the range grows from the right.
   return (
     <div
       className={cn(
-        "group relative select-none overflow-hidden rounded-2xl",
+        "group relative select-none overflow-hidden rounded",
         className,
       )}
     >
-      {/* After (full) */}
       <SmartImage
         src={after}
-        alt={`${alt} — אחרי`}
+        alt={`${alt}, אחרי`}
         fallbackLabel="אחרי"
         sizes={sizes}
         className="absolute inset-0"
       />
 
-      {/* Before (clipped to the left portion) */}
       <div
         className="absolute inset-0"
-        style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}
+        style={{ clipPath: `inset(0 0 0 ${100 - value}%)` }}
       >
         <SmartImage
           src={before}
-          alt={`${alt} — לפני`}
+          alt={`${alt}, לפני`}
           fallbackLabel="לפני"
           sizes={sizes}
           className="absolute inset-0 saturate-50"
         />
       </div>
 
-      {/* Labels */}
-      <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white/90 backdrop-blur">
+      <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-sm bg-black/65 px-2 py-0.5 text-xs text-white/90">
         לפני
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-primary/80 px-2.5 py-1 text-[11px] font-medium tracking-wide text-primary-foreground backdrop-blur">
+      <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-sm bg-primary px-2 py-0.5 text-xs text-primary-foreground">
         אחרי
       </span>
 
-      {/* Divider + handle */}
       <div
-        className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-gold-gradient"
-        style={{ left: `${value}%` }}
+        className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-primary"
+        style={{ right: `${value}%` }}
       >
-        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 grid size-9 place-items-center rounded-full border border-primary bg-background/90 shadow-gold">
-          <span className="text-[10px] text-primary">◀ ▶</span>
+        <div className="absolute left-1/2 top-1/2 grid h-11 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-sm bg-primary">
+          <span className="block h-4 w-px bg-primary-foreground/70" />
         </div>
       </div>
 
@@ -79,7 +76,7 @@ export function BeforeAfter({
         max={100}
         value={value}
         onChange={(e) => setValue(Number(e.target.value))}
-        aria-label={`${alt} — החלקה בין לפני לאחרי`}
+        aria-label={`${alt}: החלקה בין לפני לאחרי`}
         className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
       />
     </div>

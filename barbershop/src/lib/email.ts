@@ -14,6 +14,7 @@ import type { Booking } from "@/lib/types";
 export async function sendConfirmationEmail(
   booking: Booking,
 ): Promise<boolean> {
+  if (!booking.email) return false;
   const service = getService(booking.serviceId);
   const barber = getBarber(booking.barberId);
   const dateLabel = formatHebrewDate(new Date(`${booking.date}T00:00:00`));

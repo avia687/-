@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Heebo, Frank_Ruhl_Libre } from "next/font/google";
+import { Heebo, Bellefair } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -7,14 +7,15 @@ const sans = Heebo({
   subsets: ["hebrew", "latin"],
   variable: "--font-sans",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
 });
 
-const display = Frank_Ruhl_Libre({
+// Bellefair: a thin, high-contrast Hebrew display face. Grooming, not "luxury gold".
+const display = Bellefair({
   subsets: ["hebrew", "latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "700", "900"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0e",
+  themeColor: "#10100f",
   width: "device-width",
   initialScale: 1,
 };
@@ -95,22 +96,29 @@ const jsonLd = {
       closes: "15:00",
     },
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "1840",
-  },
+  // aggregateRating removed: add it back only with the shop's real Google rating.
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="he" dir="rtl" className={`${sans.variable} ${display.variable}`}>
-      <body className="antialiased">
+    <html
+      lang="he"
+      dir="rtl"
+      className={`${sans.variable} ${display.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased pb-[76px] md:pb-0">
+        <script
+          // Lets [data-reveal] hide content only when JS is running.
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <a
           href="#booking"
-          className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2 focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-primary focus:px-5 focus:py-2 focus:text-primary-foreground"
         >
           דלג/י לקביעת תור
         </a>

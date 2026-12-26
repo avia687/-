@@ -13,6 +13,20 @@ import type { GalleryCategory, GalleryItem } from "@/lib/types";
 export function Gallery() {
   const [filter, setFilter] = React.useState<GalleryCategory | "all">("all");
   const [active, setActive] = React.useState<GalleryItem | null>(null);
+  const tabsRef = React.useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = React.useState({ x: 0, w: 0 });
+
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      const root = tabsRef.current;
+      const el = root?.querySelector<HTMLElement>(`[data-id="${filter}"]`);
+      if (!root || !el) return;
+      setIndicator({ x: el.offsetLeft, w: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [filter]);
 
   const items = React.useMemo(
     () => (filter === "all" ? gallery : gallery.filter((g) => g.category === filter)),
@@ -32,55 +46,70 @@ export function Gallery() {
   }, [active]);
 
   return (
-    <section id="gallery" className="relative py-24 md:py-32">
+    <section id="gallery" className="py-20 md:py-32">
       <div className="container-edge">
         <SectionHeading
-          eyebrow="הגלריה"
+          index="02"
+          eyebrow="עבודות"
           title={
             <>
-              לפני <span className="text-gold-gradient">ואחרי</span>
+              לפני <span className="text-primary">ואחרי</span>
             </>
           }
-          description="גררו את המחוון כדי לגלות את ההבדל. כל תספורת היא טרנספורמציה."
+          description="מזיזים את הקו על התמונה ורואים את ההבדל."
         />
 
-        {/* Filters */}
-        <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-2.5">
-          {galleryCategories.map((cat) => {
-            const isActive = filter === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setFilter(cat.id)}
-                aria-pressed={isActive}
-                className={cn(
-                  "rounded-full border px-5 py-2 text-sm font-medium transition-all duration-300",
-                  isActive
-                    ? "border-transparent bg-gold-gradient text-primary-foreground shadow-gold"
-                    : "border-white/10 text-foreground/70 hover:border-primary/40 hover:text-foreground",
-                )}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
+        {/* Filters: tabs with one moving indicator (transform only) */}
+        <Reveal className="mt-10">
+          <div
+            ref={tabsRef}
+            role="tablist"
+            aria-label="סינון עבודות"
+            className="relative flex gap-1 overflow-x-auto border-b border-border"
+          >
+            {galleryCategories.map((cat) => {
+              const isActive = filter === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  data-id={cat.id}
+                  aria-selected={isActive}
+                  onClick={() => setFilter(cat.id)}
+                  className={cn(
+                    "press h-12 shrink-0 px-4 text-[15px] transition-colors duration-200",
+                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-[100px] origin-left bg-primary transition-transform duration-300 ease-size"
+              style={{
+                transform: `translateX(${indicator.x}px) scaleX(${indicator.w / 100})`,
+              }}
+            />
+          </div>
         </Reveal>
 
         {/* Grid */}
         <motion.div
           layout
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {items.map((item) => (
               <motion.figure
                 key={item.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1, transition: { duration: 0.3, ease: [0.05, 0.7, 0.1, 1] } }}
+                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2, ease: [0.3, 0, 0.8, 0.15] } }}
+                transition={{ layout: { duration: 0.3, ease: [0.2, 0, 0, 1] } }}
                 className="group relative"
               >
                 <BeforeAfter
@@ -91,17 +120,15 @@ export function Gallery() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <figcaption className="mt-3 flex items-center justify-between">
-                  <span className="font-display text-sm font-medium">
-                    {item.title}
-                  </span>
+                  <span className="font-display text-xl">{item.title}</span>
                   <button
                     type="button"
                     onClick={() => setActive(item)}
-                    className="flex items-center gap-1.5 text-xs text-primary transition-opacity hover:opacity-80"
+                    className="press flex h-11 items-center gap-1.5 px-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                     aria-label={`הגדל את ${item.title}`}
                   >
                     <Expand className="size-3.5" />
-                    הגדל
+                    הגדלה
                   </button>
                 </figcaption>
               </motion.figure>
@@ -124,10 +151,10 @@ export function Gallery() {
             className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ scale: 0.96, opacity: 0, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.3, ease: [0.05, 0.7, 0.1, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-2xl"
             >
@@ -135,7 +162,7 @@ export function Gallery() {
                 type="button"
                 onClick={() => setActive(null)}
                 aria-label="סגור"
-                className="absolute -top-12 right-0 grid size-10 place-items-center rounded-full border border-white/15 text-white transition-colors hover:border-primary hover:text-primary"
+                className="press absolute -top-14 start-0 grid size-11 place-items-center text-white"
               >
                 <X className="size-5" />
               </button>
@@ -146,7 +173,7 @@ export function Gallery() {
                 className="aspect-[4/5] sm:aspect-square"
                 sizes="(max-width: 768px) 100vw, 640px"
               />
-              <p className="mt-4 text-center font-display text-lg">
+              <p className="mt-4 text-center font-display text-2xl">
                 {active.title}
               </p>
             </motion.div>
