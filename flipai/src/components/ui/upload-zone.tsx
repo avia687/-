@@ -88,7 +88,7 @@ export function UploadZone({
           addFiles(e.dataTransfer.files);
         }}
         className={cn(
-          "flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed px-6 py-10 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           dragging
             ? "border-primary bg-accent/70"
             : "border-border bg-card hover:border-primary/50 hover:bg-accent/30",
@@ -154,7 +154,7 @@ export function UploadZone({
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="group relative aspect-square overflow-hidden rounded-xl border bg-muted"
+                className="group relative aspect-square overflow-hidden rounded-md border bg-muted"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -176,7 +176,7 @@ export function UploadZone({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="flex aspect-square flex-col items-center justify-center gap-1 rounded-md border border-dashed text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
               >
                 <ImagePlus className="h-5 w-5" />
                 <span className="text-xs">הוספה</span>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const FAQS = [
@@ -32,26 +32,27 @@ export function FAQ() {
   const [open, setOpen] = React.useState<number | null>(0);
   return (
     <section id="faq" className="container py-16 sm:py-20">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <div className="grid gap-8 md:grid-cols-[1fr_1.6fr]">
+      <div className="border-t border-foreground pt-5">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
           שאלות נפוצות
         </h2>
       </div>
-      <div className="mx-auto mt-8 max-w-2xl space-y-3">
+      <div className="border-t border-border">
         {FAQS.map((item, i) => {
           const isOpen = open === i;
           return (
-            <div key={i} className="overflow-hidden rounded-xl border bg-card">
+            <div key={i} className="overflow-hidden border-b border-border">
               <button
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-3 px-5 py-4 text-start"
+                className="press flex min-h-[56px] w-full items-center justify-between gap-3 py-4 text-start"
               >
-                <span className="font-semibold">{item.q}</span>
-                <ChevronDown
+                <span className="text-[17px] font-semibold">{item.q}</span>
+                <Plus
                   className={cn(
-                    "h-5 w-5 shrink-0 text-muted-foreground transition-transform",
-                    isOpen && "rotate-180",
+                    "h-5 w-5 shrink-0 text-primary transition-transform duration-200 ease-standard",
+                    isOpen && "rotate-45",
                   )}
                 />
               </button>
@@ -61,9 +62,9 @@ export function FAQ() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22 }}
+                    transition={{ duration: 0.3, ease: [0.65, 0, 0.35, 1] }}
                   >
-                    <p className="px-5 pb-4 text-sm leading-relaxed text-muted-foreground">
+                    <p className="pb-5 text-[15px] leading-relaxed text-muted-foreground">
                       {item.a}
                     </p>
                   </motion.div>
@@ -72,6 +73,7 @@ export function FAQ() {
             </div>
           );
         })}
+      </div>
       </div>
     </section>
   );

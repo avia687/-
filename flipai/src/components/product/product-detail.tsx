@@ -103,7 +103,7 @@ export function ProductDetail({ data }: { data: ProductDetailData }) {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-4 flex items-center gap-2 rounded-xl border border-success/30 bg-success/10 px-4 py-2.5 text-sm text-success"
+          className="mb-4 flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-4 py-2.5 text-sm text-success"
         >
           <Sparkles className="h-4 w-4" />
           הניתוח הושלם! הנה כל מה שצריך כדי למכור.
@@ -114,7 +114,7 @@ export function ProductDetail({ data }: { data: ProductDetailData }) {
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight">
+            <h1 className="font-display text-2xl font-bold tracking-tight">
               {data.name}
             </h1>
             <StatusBadge status={status} />
@@ -159,7 +159,7 @@ export function ProductDetail({ data }: { data: ProductDetailData }) {
                 <Info className="h-3.5 w-3.5" />
               </span>
             </div>
-            <div className="num mt-1 font-display text-4xl font-extrabold tracking-tight">
+            <div className="num mt-1 font-display text-4xl font-bold tracking-tight">
               {formatILS(a.estimatedValue)}
             </div>
             <div className="mt-1 text-sm text-muted-foreground">
@@ -246,7 +246,7 @@ function Gallery({ images }: { images: { url: string; thumbUrl: string | null }[
   const [active, setActive] = React.useState(0);
   return (
     <div className="flex flex-col gap-3 sm:flex-row-reverse">
-      <div className="relative aspect-[4/3] flex-1 overflow-hidden rounded-xl border bg-muted sm:max-w-md">
+      <div className="relative aspect-[4/3] flex-1 overflow-hidden rounded-md border bg-muted sm:max-w-md">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={images[active].url}

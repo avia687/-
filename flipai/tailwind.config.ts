@@ -55,6 +55,10 @@ const config: Config = {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
         },
+        sticker: {
+          DEFAULT: "hsl(var(--sticker))",
+          foreground: "hsl(var(--sticker-foreground))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -67,14 +71,22 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
+      transitionTimingFunction: {
+        standard: "cubic-bezier(0.2, 0, 0, 1)",
+        enter: "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        exit: "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        size: "cubic-bezier(0.65, 0, 0.35, 1)",
+      },
+      transitionDuration: { DEFAULT: "200ms" },
       boxShadow: {
-        xs: "0 1px 2px 0 rgba(15, 23, 42, 0.04)",
-        soft: "0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.05)",
-        card: "0 4px 24px -8px rgba(15, 23, 42, 0.10)",
-        lift: "0 12px 40px -12px rgba(15, 23, 42, 0.18)",
-        accent: "0 10px 30px -10px hsl(var(--primary) / 0.45)",
+        // Flat, paper-like: hairline + a hard offset instead of soft glows.
+        xs: "none",
+        soft: "none",
+        card: "0 1px 0 0 hsl(var(--border))",
+        lift: "4px 4px 0 0 hsl(var(--foreground) / 0.9)",
+        accent: "none",
       },
       keyframes: {
         "fade-up": {
@@ -103,11 +115,11 @@ const config: Config = {
         },
       },
       animation: {
-        "fade-up": "fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both",
-        "fade-in": "fade-in 0.4s ease both",
-        "scale-in": "scale-in 0.25s cubic-bezier(0.22,1,0.36,1) both",
-        "count-pop": "count-pop 0.5s cubic-bezier(0.22,1,0.36,1) both",
-        float: "float 5s ease-in-out infinite",
+        "fade-up": "fade-up 0.3s cubic-bezier(0.05,0.7,0.1,1) both",
+        "fade-in": "fade-in 0.2s cubic-bezier(0.2,0,0,1) both",
+        "scale-in": "scale-in 0.2s cubic-bezier(0.05,0.7,0.1,1) both",
+        "count-pop": "count-pop 0.3s cubic-bezier(0.05,0.7,0.1,1) both",
+        float: "fade-in 0.2s cubic-bezier(0.2,0,0,1) both",
       },
     },
   },

@@ -7,16 +7,16 @@ export function PricingSection({ compact = false }: { compact?: boolean }) {
   return (
     <section id="pricing" className="container py-16 sm:py-20">
       {!compact && (
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <div className="max-w-2xl border-t border-foreground pt-5">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
             מסלול לכל מוכר
           </h2>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-3 text-lg text-muted-foreground">
             התחילו בחינם. שדרגו כשתרצו יותר. בלי התחייבות.
           </p>
         </div>
       )}
-      <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-3 md:items-center">
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
         {PLAN_LIST.map((plan) => (
           <PricingCard
             key={plan.id}

@@ -79,7 +79,7 @@ export default function AnalyzePage() {
 
   if (processing) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border bg-card shadow-card">
+      <div className="mx-auto max-w-lg rounded-md border bg-card shadow-card">
         <Processing />
       </div>
     );
@@ -88,7 +88,7 @@ export default function AnalyzePage() {
   return (
     <div className="mx-auto max-w-2xl animate-fade-in">
       <div className="mb-6 text-center">
-        <h1 className="font-display text-2xl font-extrabold tracking-tight">
+        <h1 className="font-display text-2xl font-bold tracking-tight">
           נתחו מוצר חדש
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -102,7 +102,7 @@ export default function AnalyzePage() {
       <button
         type="button"
         onClick={() => setShowHints((s) => !s)}
-        className="mt-4 flex w-full items-center justify-between rounded-xl border bg-card px-4 py-3 text-sm font-medium transition-colors hover:bg-muted"
+        className="mt-4 flex w-full items-center justify-between rounded-md border bg-card px-4 py-3 text-sm font-medium transition-colors hover:bg-muted"
       >
         <span>עזרו ל-AI לדייק (אופציונלי)</span>
         <ChevronDown
@@ -111,7 +111,7 @@ export default function AnalyzePage() {
       </button>
 
       {showHints && (
-        <div className="mt-3 space-y-4 rounded-xl border bg-card p-4 animate-fade-in">
+        <div className="mt-3 space-y-4 rounded-md border bg-card p-4 animate-fade-in">
           <div>
             <p className="mb-2 text-sm font-medium">קטגוריה</p>
             <div className="flex flex-wrap gap-2">

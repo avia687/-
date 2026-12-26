@@ -28,7 +28,7 @@ export function StatTile({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="rounded-xl border bg-card p-4 shadow-soft"
+      className="rounded-md border bg-card p-4 shadow-soft"
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-muted-foreground">
@@ -43,7 +43,7 @@ export function StatTile({
           <Icon className="h-4 w-4" />
         </span>
       </div>
-      <div className="num mt-2 font-display text-2xl font-extrabold tracking-tight">
+      <div className="num mt-2 font-display text-2xl font-bold tracking-tight">
         {value}
       </div>
     </motion.div>

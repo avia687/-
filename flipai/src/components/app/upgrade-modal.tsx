@@ -56,13 +56,13 @@ export function UpgradeModal({
   return (
     <Modal open={open} onClose={onClose} labelledBy="upgrade-title">
       <ModalHeader id="upgrade-title" title={title} description={description} />
-      <div className="rounded-xl border border-primary bg-accent/50 p-4">
+      <div className="rounded-md border border-primary bg-accent/50 p-4">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 font-display font-bold">
             <Sparkles className="h-4 w-4 text-primary" />
             {pro.name}
           </span>
-          <span className="num font-display text-xl font-extrabold">
+          <span className="num font-display text-xl font-bold">
             ₪{pro.price}
             <span className="text-sm font-normal text-muted-foreground">/חודש</span>
           </span>

@@ -47,7 +47,7 @@ export function Dropdown({
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
             className={cn(
-              "absolute z-50 mt-2 min-w-[200px] overflow-hidden rounded-xl border bg-popover p-1.5 shadow-lift",
+              "absolute z-50 mt-2 min-w-[200px] overflow-hidden rounded-md border bg-popover p-1.5 shadow-lift",
               align === "end" ? "start-0" : "end-0",
               className,
             )}

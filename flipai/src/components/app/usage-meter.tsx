@@ -16,7 +16,7 @@ export function UsageMeter({
 }) {
   if (limit === null) {
     return (
-      <div className="flex items-center justify-between rounded-xl border bg-card px-4 py-3">
+      <div className="flex items-center justify-between rounded-md border bg-card px-4 py-3">
         <div className="flex items-center gap-2 text-sm">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-primary">
             <Sparkles className="h-4 w-4" />
@@ -35,7 +35,7 @@ export function UsageMeter({
   const low = remaining <= 1;
 
   return (
-    <div className="rounded-xl border bg-card px-4 py-3">
+    <div className="rounded-md border bg-card px-4 py-3">
       <div className="flex items-center justify-between text-sm">
         <span className="font-medium">
           ניתוחים החודש · מסלול {planLabel(plan)}

@@ -59,7 +59,7 @@ export function ScoreRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="num font-display text-2xl font-extrabold leading-none">
+        <span className="num font-display text-2xl font-bold leading-none">
           {v.toFixed(1)}
         </span>
         {label && (

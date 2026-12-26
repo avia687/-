@@ -34,7 +34,7 @@ export function Processing() {
         animate={{ scale: 1, opacity: 1 }}
         className="relative mb-6"
       >
-        <span className="absolute inset-0 animate-ping rounded-2xl bg-primary/30" />
+        <span className="absolute inset-0 animate-ping rounded-md bg-primary/30" />
         <LogoMark className="relative h-16 w-16 [&_svg]:h-8 [&_svg]:w-8" />
       </motion.div>
       <h2 className="font-display text-xl font-bold tracking-tight">

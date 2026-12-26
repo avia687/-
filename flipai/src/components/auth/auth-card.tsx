@@ -23,12 +23,12 @@ export function AuthLayout({
       <main className="relative flex flex-1 items-center justify-center px-5 py-8">
         <div className="w-full max-w-sm">
           <div className="mb-6 text-center">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight">
+            <h1 className="font-display text-2xl font-bold tracking-tight">
               {title}
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">{subtitle}</p>
           </div>
-          <div className="rounded-2xl border bg-card p-6 shadow-card">
+          <div className="rounded-md border bg-card p-6 shadow-card">
             {children}
           </div>
           {footer && (
