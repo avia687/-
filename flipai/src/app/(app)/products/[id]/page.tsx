@@ -7,10 +7,11 @@ import { ProductDetail } from "@/components/product/product-detail";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   const product = await prisma.product.findUnique({
     where: { id: params.id },
     select: { name: true },
@@ -19,10 +20,11 @@ export async function generateMetadata({
 }
 
 export default async function ProductPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const params = await paramsPromise;
   const session = await auth();
   const product = await prisma.product.findFirst({
     where: { id: params.id, userId: session!.user.id },
