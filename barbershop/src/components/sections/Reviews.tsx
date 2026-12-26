@@ -9,7 +9,7 @@ import { reviews } from "@/data/reviews";
 export function Reviews() {
   const [lead, ...rest] = reviews;
   return (
-    <section id="reviews" className="py-20 md:py-32">
+    <section id="reviews" className="py-16 md:py-24">
       <div className="container-edge">
         <SectionHeading index="05" eyebrow="לקוחות" title="מה אומרים הלקוחות" />
 

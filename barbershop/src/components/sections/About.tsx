@@ -17,7 +17,7 @@ const pillars = [
 
 export function About() {
   return (
-    <section id="about" className="py-20 md:py-32">
+    <section id="about" className="py-16 md:py-24">
       <div className="container-edge grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div className="flex flex-col gap-6">
           <Reveal className="border-t border-border pt-5">

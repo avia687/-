@@ -155,7 +155,7 @@ export function Booking() {
   return (
     <section
       id="booking"
-      className="scroll-mt-16 border-y border-border bg-card/40 py-20 md:py-32"
+      className="scroll-mt-16 border-y border-border bg-card/40 py-16 md:py-24"
     >
       <div className="container-edge relative">
         <SectionHeading

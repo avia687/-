@@ -11,7 +11,7 @@ export function Team() {
   const { chooseBarber } = useBooking();
 
   return (
-    <section id="team" className="py-20 md:py-32">
+    <section id="team" className="py-16 md:py-24">
       <div className="container-edge">
         <SectionHeading
           index="03"

@@ -12,7 +12,7 @@ export function Services() {
   const { chooseService } = useBooking();
 
   return (
-    <section id="services" className="py-20 md:py-32">
+    <section id="services" className="py-16 md:py-24">
       <div className="container-edge">
         <SectionHeading
           index="01"

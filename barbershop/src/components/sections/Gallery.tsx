@@ -46,7 +46,7 @@ export function Gallery() {
   }, [active]);
 
   return (
-    <section id="gallery" className="py-20 md:py-32">
+    <section id="gallery" className="py-16 md:py-24">
       <div className="container-edge">
         <SectionHeading
           index="02"

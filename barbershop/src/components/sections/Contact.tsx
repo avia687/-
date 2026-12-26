@@ -14,7 +14,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-20 md:py-32">
+    <section id="contact" className="py-16 md:py-24">
       <div className="container-edge">
         <SectionHeading index="07" eyebrow="הגעה" title="נתראה בכיסא" />
 

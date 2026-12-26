@@ -171,7 +171,6 @@
 
 /* ---------- Hero: the fade field + clipper pass ---------- */
 .fade-field {
-  position: relative;
   isolation: isolate;
 }
 .fade-field .cut-outer,
