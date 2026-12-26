@@ -1,4 +1,5 @@
-import { Instagram, Facebook, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { Instagram, Facebook } from "@/components/icons/brand";
 import { AnimatedScissors } from "@/components/effects/AnimatedScissors";
 import { site } from "@/lib/site";
 
