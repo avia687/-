@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Instagram, Calendar, Award } from "lucide-react";
+import { Calendar, Award } from "lucide-react";
+import { Instagram } from "@/components/icons/brand";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { RevealGroup, revealItem } from "@/components/effects/Reveal";
 import { SmartImage } from "@/components/shared/SmartImage";
