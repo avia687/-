@@ -2,38 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * EDMOND — "מד הפייד"
+ * Graphite room, bone paper, one cognac accent (leather of the chair).
+ * Motion tokens follow the Okeanos motion guide (Dec 2026):
+ * 100/200/300ms, cap 400, enter longer than exit, never linear,
+ * transform/opacity only, everything off under prefers-reduced-motion.
+ */
 @layer base {
   :root {
-    /* Luxury dark theme — black / charcoal / warm white / gold */
-    --background: 240 7% 5%;
-    --foreground: 40 30% 96%;
+    --background: 60 3% 6%;
+    --foreground: 40 30% 89%;
 
-    --card: 240 6% 8%;
-    --card-foreground: 40 30% 96%;
+    --card: 60 3% 9%;
+    --card-foreground: 40 30% 89%;
 
-    --popover: 240 7% 6%;
-    --popover-foreground: 40 30% 96%;
+    --popover: 60 3% 8%;
+    --popover-foreground: 40 30% 89%;
 
-    --primary: 41 62% 55%;
-    --primary-foreground: 240 10% 6%;
+    --primary: 25 50% 53%;
+    --primary-foreground: 60 3% 6%;
 
-    --secondary: 240 5% 12%;
-    --secondary-foreground: 40 30% 96%;
+    --secondary: 60 3% 13%;
+    --secondary-foreground: 40 30% 89%;
 
-    --muted: 240 5% 14%;
-    --muted-foreground: 40 8% 64%;
+    --muted: 60 3% 13%;
+    --muted-foreground: 39 8% 60%;
 
-    --accent: 41 62% 55%;
-    --accent-foreground: 240 10% 6%;
+    --accent: 25 50% 53%;
+    --accent-foreground: 60 3% 6%;
 
-    --destructive: 0 70% 45%;
+    --destructive: 4 64% 52%;
     --destructive-foreground: 40 30% 96%;
 
-    --border: 240 5% 16%;
-    --input: 240 5% 18%;
-    --ring: 41 62% 55%;
+    --border: 40 8% 17%;
+    --input: 40 8% 20%;
+    --ring: 25 50% 53%;
 
-    --radius: 0.85rem;
+    --radius: 0.25rem;
+
+    /* motion */
+    --mk-fast: 100ms;
+    --mk-base: 200ms;
+    --mk-slow: 300ms;
+    --mk-max: 400ms;
+    --mk-ease: cubic-bezier(0.2, 0, 0, 1);
+    --mk-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --mk-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --mk-size: cubic-bezier(0.65, 0, 0.35, 1);
+    --mk-dir: -1; /* RTL: "next" travels toward the end of the line (left) */
   }
 }
 
@@ -49,26 +66,18 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "cv01";
     overflow-x: hidden;
   }
 
-  ::selection {
-    background: hsl(var(--primary) / 0.85);
-    color: hsl(var(--primary-foreground));
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: hsl(240 7% 4%);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(hsl(var(--primary)), hsl(41 50% 35%));
-    border-radius: 999px;
-    border: 2px solid hsl(240 7% 4%);
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
   :focus-visible {
@@ -79,79 +88,64 @@
 
 @layer components {
   .container-edge {
-    @apply mx-auto w-full max-w-[1320px] px-6 md:px-10;
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-10;
   }
 
-  /* Gold gradient text */
-  .text-gold-gradient {
-    @apply bg-gold-gradient bg-clip-text text-transparent;
-    background-size: 200% auto;
-  }
-
+  /* Accent text (was a gold gradient; now a single flat accent) */
+  .text-gold-gradient,
   .text-gold-shimmer {
-    @apply bg-gold-gradient bg-clip-text text-transparent animate-shimmer;
-    background-size: 200% auto;
+    color: hsl(var(--primary));
   }
 
-  /* Glassmorphism surface */
-  .glass {
-    background: hsl(240 7% 8% / 0.6);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid hsl(40 30% 96% / 0.06);
-  }
-
+  .glass,
   .glass-strong {
-    background: hsl(240 7% 7% / 0.85);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    border: 1px solid hsl(40 30% 96% / 0.08);
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
   }
 
-  /* Hairline gold border with subtle inner glow */
   .border-gold {
-    border: 1px solid hsl(var(--primary) / 0.45);
-    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.05);
+    border: 1px solid hsl(var(--primary) / 0.6);
   }
 
-  /* Premium card hover */
+  /* Flat panel with a hairline. No glow, no hover lift. */
   .card-lux {
-    @apply relative overflow-hidden rounded-2xl border border-white/5 bg-card/70 transition-all duration-500;
+    @apply relative overflow-hidden border bg-card;
+    border-radius: var(--radius);
+    transition: border-color var(--mk-base) var(--mk-ease);
   }
-  .card-lux::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      hsl(var(--primary) / 0.6),
-      transparent 40%,
-      transparent 60%,
-      hsl(var(--primary) / 0.35)
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-  }
-  .card-lux:hover::before {
-    opacity: 1;
+  .card-lux:hover {
+    border-color: hsl(var(--primary) / 0.45);
   }
 
   .divider-gold {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(var(--primary) / 0.6),
-      transparent
-    );
+    background: hsl(var(--border));
+  }
+
+  /* Small uppercase-ish label used above headings */
+  .eyebrow {
+    @apply text-[13px] font-medium text-muted-foreground;
+  }
+
+  /* Dotted leader for the price board */
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted hsl(var(--foreground) / 0.25);
+    transform: translateY(-0.3em);
+  }
+
+  /* Press feedback for every button (guide #1) */
+  .press {
+    transition: transform var(--mk-base) var(--mk-ease);
+  }
+  .press:active {
+    transform: scale(0.97);
+    transition-duration: var(--mk-fast);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -162,43 +156,116 @@
   .text-pretty {
     text-wrap: pretty;
   }
-
-  /* Film grain / noise overlay */
-  .grain {
-    position: relative;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
-    mask-image: linear-gradient(to bottom, black 60%, transparent);
-  }
-
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-  .backface-hidden {
-    backface-visibility: hidden;
-  }
 }
 
-/* Custom cursor — hide native cursor on devices that support it */
-@media (hover: hover) and (pointer: fine) {
-  .cursor-none-lux,
-  .cursor-none-lux * {
-    cursor: none !important;
+/* ---------- Reveal (content is visible without JS) ---------- */
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+[data-reveal] {
+  transition:
+    opacity var(--mk-slow) var(--mk-enter),
+    transform var(--mk-slow) var(--mk-enter);
+}
+
+/* ---------- Hero: the fade field + clipper pass ---------- */
+.fade-field {
+  isolation: isolate;
+}
+.fade-field .cut-outer,
+.fade-field .cut-inner {
+  position: absolute;
+  inset: 0;
+}
+.fade-field .cut-outer {
+  overflow: hidden;
+  transform: translateY(-50%);
+}
+.fade-field .cut-inner {
+  transform: translateY(50%);
+}
+.fade-field .clipper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -3%;
+  pointer-events: none;
+  transform: translateY(50%);
+}
+.fade-field .clipper::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: hsl(var(--primary));
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-field {
+      view-timeline-name: --field;
+    }
+    .fade-field .cut-outer {
+      animation: cut-outer var(--mk-max) var(--mk-size) both;
+      animation-timeline: --field;
+      animation-range: contain 0% exit 60%;
+    }
+    .fade-field .cut-inner {
+      animation: cut-inner var(--mk-max) var(--mk-size) both;
+      animation-timeline: --field;
+      animation-range: contain 0% exit 60%;
+    }
+    .fade-field .clipper {
+      animation: clipper var(--mk-max) var(--mk-size) both;
+      animation-timeline: --field;
+      animation-range: contain 0% exit 60%;
+    }
   }
+}
+@keyframes cut-outer {
+  from { transform: translateY(-88%); }
+  to { transform: translateY(0%); }
+}
+@keyframes cut-inner {
+  from { transform: translateY(88%); }
+  to { transform: translateY(0%); }
+}
+@keyframes clipper {
+  from { transform: translateY(12%); }
+  to { transform: translateY(100%); }
+}
+
+/* ---------- Mobile menu (grid-rows 0fr -> 1fr, guide #4) ---------- */
+.menu-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--mk-base) var(--mk-exit);
+}
+.menu-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--mk-slow) var(--mk-size);
+}
+.menu-panel > * {
+  overflow: hidden;
+}
+
+/* Plus/menu icon morph (guide #7) */
+.morph {
+  transition: transform var(--mk-base) var(--mk-ease);
+}
+[aria-expanded="true"] .morph {
+  transform: rotate(45deg);
+}
+
+/* Sticky action bar on phones */
+.action-bar {
+  transform: translateY(110%);
+  transition: transform var(--mk-base) var(--mk-exit);
+}
+.action-bar[data-show="true"] {
+  transform: translateY(0);
+  transition: transform var(--mk-slow) var(--mk-enter);
 }
 
 /* Respect reduced motion */
@@ -210,5 +277,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .js [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
   }
 }

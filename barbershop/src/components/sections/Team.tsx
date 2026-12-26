@@ -1,13 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Calendar, Award } from "lucide-react";
-import { Instagram } from "@/components/icons/brand";
+import { ArrowLeft } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { RevealGroup, revealItem } from "@/components/effects/Reveal";
+import { Reveal } from "@/components/effects/Reveal";
 import { SmartImage } from "@/components/shared/SmartImage";
-import { StarRating } from "@/components/shared/StarRating";
-import { Badge } from "@/components/ui/badge";
 import { useBooking } from "@/components/sections/booking/BookingContext";
 import { bookableBarbers } from "@/data/team";
 
@@ -15,100 +11,52 @@ export function Team() {
   const { chooseBarber } = useBooking();
 
   return (
-    <section
-      id="team"
-      className="relative overflow-hidden border-y border-white/5 bg-[#08080a] py-24 md:py-32"
-    >
+    <section id="team" className="py-16 md:py-24">
       <div className="container-edge">
         <SectionHeading
-          eyebrow="הצוות"
-          title={
-            <>
-              המאסטרים <span className="text-gold-gradient">שלנו</span>
-            </>
-          }
-          description="צוות ספרים מהמובילים בארץ, כל אחד עם החתימה והמומחיות הייחודית שלו."
+          index="03"
+          eyebrow="הספרים"
+          title="מי מאחורי הכיסא"
+          description="לכל ספר יש את מה שהוא הכי טוב בו. אפשר לבחור ספר, או להשאיר לנו את השיבוץ."
         />
 
-        <RevealGroup
-          stagger={0.1}
-          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {bookableBarbers.map((barber) => (
-            <motion.article
+        <Reveal className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+          {bookableBarbers.map((barber, i) => (
+            <article
               key={barber.id}
-              variants={revealItem}
-              className="card-lux group flex flex-col overflow-hidden"
+              className={i % 2 === 1 ? "flex flex-col lg:mt-14" : "flex flex-col"}
             >
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-                  <SmartImage
-                    src={barber.image}
-                    alt={barber.name}
-                    fallbackLabel={barber.name.charAt(0)}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08080a] via-transparent to-transparent" />
-
-                {barber.instagram ? (
-                  <a
-                    href={barber.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${barber.name} באינסטגרם`}
-                    className="absolute left-3 top-3 grid size-9 translate-y-2 place-items-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur transition-all duration-500 hover:text-primary group-hover:translate-y-0 group-hover:opacity-100"
-                  >
-                    <Instagram className="size-4" />
-                  </a>
-                ) : null}
-
-                <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs text-white backdrop-blur">
-                  <Award className="size-3.5 text-primary" />
-                  {barber.experienceYears} שנ׳
-                </div>
+              <div className="relative aspect-[3/4] overflow-hidden rounded bg-card">
+                <SmartImage
+                  src={barber.image}
+                  alt={barber.name}
+                  fallbackLabel={barber.name.charAt(0)}
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                />
+                <span className="tnum absolute bottom-0 start-0 bg-background/85 px-2 py-1 text-xs">
+                  {barber.experienceYears} שנות ניסיון
+                </span>
               </div>
-
-              <div className="flex flex-1 flex-col gap-3 p-5 text-right">
-                <div>
-                  <h3 className="font-display text-lg font-semibold">
-                    {barber.name}
-                  </h3>
-                  <p className="text-sm text-primary">{barber.role}</p>
-                </div>
-
-                <div className="flex items-center justify-end gap-2">
-                  <span className="text-xs text-muted-foreground">
-                    ({barber.reviews})
-                  </span>
-                  <StarRating value={barber.rating} size={14} />
-                  <span className="text-sm font-semibold">{barber.rating}</span>
-                </div>
-
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {barber.bio}
-                </p>
-
-                <div className="flex flex-wrap justify-end gap-1.5">
-                  {barber.specialties.map((s) => (
-                    <Badge key={s} variant="outline" className="text-[10px]">
-                      {s}
-                    </Badge>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => chooseBarber(barber.id)}
-                  className="mt-auto flex items-center justify-center gap-2 rounded-full border border-primary/40 py-2.5 text-sm font-medium text-primary transition-all duration-300 hover:bg-primary/10"
-                >
-                  <Calendar className="size-4" />
-                  קבע תור עם {barber.name.split(" ")[0]}
-                </button>
-              </div>
-            </motion.article>
+              <h3 className="mt-4 font-display text-2xl leading-tight">{barber.name}</h3>
+              <p className="text-sm text-primary">{barber.role}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{barber.bio}</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                {barber.specialties.join(" · ")}
+              </p>
+              <button
+                type="button"
+                onClick={() => chooseBarber(barber.id)}
+                className="press group mt-3 flex h-11 items-center gap-1.5 self-start text-sm text-foreground"
+              >
+                תור אצל {barber.name.split(" ")[0]}
+                <ArrowLeft
+                  className="size-4 text-primary transition-transform duration-200 ease-standard group-hover:-translate-x-1"
+                  aria-hidden
+                />
+              </button>
+            </article>
           ))}
-        </RevealGroup>
+        </Reveal>
       </div>
     </section>
   );

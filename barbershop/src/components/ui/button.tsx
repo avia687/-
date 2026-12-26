@@ -3,23 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 select-none",
+  "press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-[15px] font-medium transition-colors duration-200 ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 select-none",
   {
     variants: {
       variant: {
         primary:
-          "bg-gold-gradient bg-[length:200%_auto] text-primary-foreground shadow-gold hover:bg-[position:right_center] hover:shadow-gold-lg hover:-translate-y-0.5 active:translate-y-0",
+          "bg-primary text-primary-foreground hover:bg-[hsl(25_50%_58%)]",
         outline:
-          "border border-primary/40 text-foreground hover:border-primary hover:bg-primary/10 hover:text-primary",
+          "border border-foreground/25 text-foreground hover:border-foreground/60",
         ghost: "text-foreground/80 hover:bg-white/5 hover:text-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        sm: "h-9 px-4 text-xs",
+        sm: "h-10 px-4 text-sm",
         md: "h-11 px-6",
-        lg: "h-14 px-8 text-base",
+        lg: "h-[52px] px-7 text-base",
         icon: "h-11 w-11",
       },
     },

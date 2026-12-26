@@ -13,7 +13,11 @@ export const bookingSchema = z.object({
     .trim()
     .transform((v) => v.replace(/[\s-]/g, ""))
     .refine((v) => israeliPhone.test(v), "מספר טלפון לא תקין"),
-  email: z.string().trim().email("כתובת אימייל לא תקינה"),
+  // Optional: name + phone are enough to book. Email only adds a confirmation.
+  email: z
+    .union([z.string().trim().email("כתובת אימייל לא תקינה"), z.literal("")])
+    .optional()
+    .default(""),
   notes: z.string().trim().max(400).optional().default(""),
 });
 

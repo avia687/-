@@ -1,20 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
-import { AnimatedScissors } from "@/components/effects/AnimatedScissors";
-import { Button } from "@/components/ui/button";
+import { Plus, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "#about", label: "אודות" },
-  { href: "#services", label: "שירותים" },
-  { href: "#gallery", label: "גלריה" },
-  { href: "#team", label: "הצוות" },
-  { href: "#reviews", label: "ביקורות" },
-  { href: "#contact", label: "צור קשר" },
+  { href: "#services", label: "מחירון" },
+  { href: "#gallery", label: "עבודות" },
+  { href: "#team", label: "הספרים" },
+  { href: "#about", label: "המספרה" },
+  { href: "#reviews", label: "לקוחות" },
+  { href: "#contact", label: "הגעה" },
 ];
 
 export function Navbar() {
@@ -29,126 +26,100 @@ export function Navbar() {
   }, []);
 
   React.useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-        scrolled ? "glass-strong shadow-lg shadow-black/30" : "bg-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        scrolled || open
+          ? "border-border bg-background/90 backdrop-blur-md"
+          : "border-transparent bg-transparent",
       )}
     >
       <nav
         aria-label="ניווט ראשי"
-        className="container-edge flex h-[72px] items-center justify-between"
+        className="container-edge flex h-16 items-center justify-between gap-6"
       >
-        <a
-          href="#hero"
-          className="flex items-center gap-2.5"
-          aria-label={`${site.name} — לעמוד הבית`}
-        >
-          <AnimatedScissors className="h-9 w-9" />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-xl font-bold tracking-wide">
-              {site.name}
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.35em] text-primary/80">
-              {site.tagline}
-            </span>
+        <a href="#hero" className="flex items-baseline gap-2.5" aria-label={`${site.name}, לראש העמוד`}>
+          <span className="font-display text-2xl leading-none">{site.name}</span>
+          <span className="text-[10px] tracking-[0.3em] text-muted-foreground" dir="ltr">
+            {site.nameEn}
           </span>
         </a>
 
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="group relative rounded-full px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:text-foreground"
+                className="text-[15px] text-foreground/70 transition-colors hover:text-foreground"
               >
                 {link.label}
-                <span className="absolute inset-x-4 -bottom-0.5 h-px origin-right scale-x-0 bg-gold-gradient transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
             href={`tel:${site.phoneHref}`}
-            className="hidden items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary md:flex"
+            className="hidden items-center gap-2 px-2 text-sm text-foreground/75 transition-colors hover:text-foreground md:flex"
           >
-            <Phone className="size-4" />
-            {site.phone}
+            <Phone className="size-4" aria-hidden />
+            <span className="tnum" dir="ltr">{site.phone}</span>
           </a>
-          <Button
-            size="sm"
-            className="hidden sm:inline-flex"
-            onClick={() => scrollTo("#booking")}
+          <a
+            href="#booking"
+            className="press hidden h-10 items-center rounded bg-primary px-4 text-sm font-medium text-primary-foreground sm:inline-flex"
           >
-            קבע תור
-          </Button>
-
+            קביעת תור
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-full border border-white/10 text-foreground lg:hidden"
-            aria-label={open ? "סגור תפריט" : "פתח תפריט"}
+            className="press grid size-11 place-items-center lg:hidden"
+            aria-label={open ? "סגירת תפריט" : "פתיחת תפריט"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            <Plus className="morph size-6" aria-hidden />
           </button>
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden border-t border-white/5 glass-strong lg:hidden"
-          >
-            <ul className="container-edge flex flex-col py-4">
-              {links.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
+      <div id="mobile-menu" className="menu-panel lg:hidden" data-open={open}>
+        <div>
+          <ul className="container-edge flex flex-col pb-6 pt-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  tabIndex={open ? 0 : -1}
+                  onClick={() => setOpen(false)}
+                  className="flex h-14 items-center border-b border-border font-display text-2xl"
                 >
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block border-b border-white/5 py-3 text-base text-foreground/80 transition-colors hover:text-primary"
-                  >
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-              <Button
-                className="mt-4"
-                size="lg"
-                onClick={() => {
-                  setOpen(false);
-                  scrollTo("#booking");
-                }}
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-5">
+              <a
+                href={`tel:${site.phoneHref}`}
+                tabIndex={open ? 0 : -1}
+                className="flex items-center gap-2 text-muted-foreground"
               >
-                קבע תור עכשיו
-              </Button>
-            </ul>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+                <Phone className="size-4" aria-hidden />
+                <span className="tnum" dir="ltr">{site.phone}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </header>
   );
-}
-
-function scrollTo(hash: string) {
-  document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
 }

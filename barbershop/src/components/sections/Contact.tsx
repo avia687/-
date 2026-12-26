@@ -1,141 +1,74 @@
-"use client";
-
-import { Phone, MessageCircle, MapPin, Clock, Navigation } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/effects/Reveal";
-import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
-const waText = encodeURIComponent("היי! אשמח לקבוע תור 💈");
+const waText = encodeURIComponent("היי, אשמח לקבוע תור ל");
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 
 export function Contact() {
+  const rows = [
+    { label: "וואטסאפ", value: "הכי מהיר לתור או לשאלה", href: `https://wa.me/${site.whatsapp}?text=${waText}`, external: true },
+    { label: "טלפון", value: site.phone, href: `tel:${site.phoneHref}`, ltr: true },
+    { label: "כתובת", value: site.address, href: mapsHref, external: true },
+  ];
+
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden border-t border-white/5 bg-[#08080a] py-24 md:py-32"
-    >
+    <section id="contact" className="py-16 md:py-24">
       <div className="container-edge">
-        <SectionHeading
-          eyebrow="צרו קשר"
-          title={
-            <>
-              בואו <span className="text-gold-gradient">להתארח</span>
-            </>
-          }
-          description="אנחנו כאן בשבילך. התקשרו, שלחו הודעה או פשוט קפצו לביקור."
-        />
+        <SectionHeading index="07" eyebrow="הגעה" title="נתראה בכיסא" />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          {/* Info */}
-          <Reveal direction="right" className="flex flex-col gap-4">
-            <ContactCard
-              icon={Phone}
-              title="טלפון"
-              value={site.phone}
-              href={`tel:${site.phoneHref}`}
-              action="חייג"
-            />
-            <ContactCard
-              icon={MessageCircle}
-              title="WhatsApp"
-              value="מענה מהיר תוך דקות"
-              href={`https://wa.me/${site.whatsapp}?text=${waText}`}
-              action="שלח הודעה"
-              external
-            />
-            <ContactCard
-              icon={MapPin}
-              title="כתובת"
-              value={site.address}
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
-              action="נווט"
-              external
-            />
-
-            <div className="card-lux flex flex-col gap-3 p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
-                  <Clock className="size-5" />
-                </span>
-                <h3 className="font-display text-lg font-semibold">שעות פעילות</h3>
-              </div>
-              <ul className="space-y-2">
-                {site.hours.map((h) => (
-                  <li
-                    key={h.day}
-                    className="flex items-center justify-between border-b border-white/5 pb-2 text-sm last:border-0"
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <Reveal className="flex flex-col">
+            <ul className="border-t border-border">
+              {rows.map((r) => (
+                <li key={r.label} className="border-b border-border">
+                  <a
+                    href={r.href}
+                    target={r.external ? "_blank" : undefined}
+                    rel={r.external ? "noopener noreferrer" : undefined}
+                    className="group flex min-h-[72px] items-center gap-4 py-4"
                   >
-                    <span className="text-muted-foreground">{h.day}</span>
-                    <span className="font-medium">{h.time}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    <span className="w-20 shrink-0 text-sm text-muted-foreground">{r.label}</span>
+                    <span
+                      className={r.ltr ? "tnum flex-1 text-xl" : "flex-1 text-xl"}
+                      dir={r.ltr ? "ltr" : undefined}
+                      style={r.ltr ? { textAlign: "right" } : undefined}
+                    >
+                      {r.value}
+                    </span>
+                    <ArrowLeft
+                      className="size-5 text-primary transition-transform duration-200 ease-standard group-hover:-translate-x-1"
+                      aria-hidden
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-10 font-display text-2xl">שעות פתיחה</h3>
+            <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-2 text-[15px]">
+              {site.hours.map((h) => (
+                <div key={h.day} className="contents">
+                  <dt className="text-muted-foreground">{h.day}</dt>
+                  <dd className="tnum" dir="ltr">{h.time}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
-          {/* Map */}
-          <Reveal direction="left" className="min-h-[420px]">
-            <div className="card-lux relative h-full min-h-[420px] overflow-hidden">
-              <iframe
-                title={`מפה — ${site.address}`}
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=15&output=embed`}
-                className="absolute inset-0 h-full w-full grayscale-[0.3] invert-[0.92] hue-rotate-180 contrast-[0.9]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-primary/10" />
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-4 left-4"
-              >
-                <Button size="sm">
-                  <Navigation className="size-4" />
-                  פתח ב-Google Maps
-                </Button>
-              </a>
-            </div>
+          <Reveal className="relative min-h-[360px] overflow-hidden rounded border border-border">
+            <iframe
+              title={`מפה: ${site.address}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=15&output=embed`}
+              className="absolute inset-0 h-full w-full grayscale invert-[0.9] contrast-[0.85]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </Reveal>
         </div>
       </div>
     </section>
-  );
-}
-
-function ContactCard({
-  icon: Icon,
-  title,
-  value,
-  href,
-  action,
-  external,
-}: {
-  icon: typeof Phone;
-  title: string;
-  value: string;
-  href: string;
-  action: string;
-  external?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className="card-lux group flex items-center gap-4 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-gold"
-    >
-      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-        <Icon className="size-5" />
-      </span>
-      <div className="flex-1">
-        <p className="text-sm text-muted-foreground">{title}</p>
-        <p className="font-medium">{value}</p>
-      </div>
-      <span className="text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-        {action} ←
-      </span>
-    </a>
   );
 }

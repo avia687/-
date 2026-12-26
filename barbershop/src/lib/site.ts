@@ -4,6 +4,8 @@ export const site = {
   nameEn: "EDMOND",
   tagline: "ברברשופ יוקרתי",
   slogan: "אומנות התספורת הגברית",
+  /** First-screen headline: what you get. The address line says where. */
+  heroTitle: ["תספורת גברים,", "פייד וזקן"],
   description:
     "ברברשופ יוקרתי המשלב מסורת מספרה קלאסית עם עיצוב שיער מודרני. תספורות גברים, עיצוב זקן, פייד ותספורות ילדים — ברמה הגבוהה ביותר.",
   url: "https://edmond-barbershop.example.com",
@@ -34,6 +36,7 @@ export const site = {
     6: null,
   } as Record<number, [number, number] | null>,
   slotStepMin: 30,
+  /** Demo numbers. Not shown on the page: replace with real ones before using. */
   stats: [
     { value: "12+", label: "שנות ניסיון" },
     { value: "18K+", label: "לקוחות מרוצים" },

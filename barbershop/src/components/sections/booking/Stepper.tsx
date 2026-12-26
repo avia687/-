@@ -36,7 +36,7 @@ export function Stepper({
                     "border-transparent bg-gold-gradient text-primary-foreground shadow-gold",
                   done &&
                     "border-primary/50 bg-primary/15 text-primary",
-                  !active && !done && "border-white/10 text-muted-foreground",
+                  !active && !done && "border-border text-muted-foreground",
                 )}
               >
                 {done ? <Check className="size-4" /> : i + 1}

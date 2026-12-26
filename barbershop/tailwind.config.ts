@@ -73,64 +73,24 @@ const config: Config = {
         display: ["var(--font-display)", "Georgia", "serif"],
       },
       boxShadow: {
-        gold: "0 10px 40px -12px rgba(217, 168, 63, 0.35)",
-        "gold-lg": "0 20px 70px -20px rgba(217, 168, 63, 0.45)",
-        glow: "0 0 0 1px rgba(217,168,63,0.25), 0 0 30px -4px rgba(217,168,63,0.35)",
+        gold: "0 0 0 1px hsl(var(--primary) / 0.55)",
+        "gold-lg": "0 0 0 1px hsl(var(--primary) / 0.7)",
+        glow: "0 0 0 1px hsl(var(--primary) / 0.4)",
       },
       backgroundImage: {
+        // Kept for existing class names; now a single flat accent.
         "gold-gradient":
-          "linear-gradient(135deg, #f6ecca 0%, #e4be63 25%, #c8902a 55%, #e4be63 80%, #f6ecca 100%)",
-        "radial-fade":
-          "radial-gradient(60% 60% at 50% 0%, rgba(217,168,63,0.12) 0%, rgba(12,12,14,0) 70%)",
+          "linear-gradient(hsl(var(--primary)), hsl(var(--primary)))",
+        "radial-fade": "none",
       },
-      keyframes: {
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(24px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "scissor-top": {
-          "0%, 100%": { transform: "rotate(0deg)" },
-          "50%": { transform: "rotate(-14deg)" },
-        },
-        "scissor-bottom": {
-          "0%, 100%": { transform: "rotate(0deg)" },
-          "50%": { transform: "rotate(14deg)" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "200% center" },
-          "100%": { backgroundPosition: "-200% center" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        "pulse-glow": {
-          "0%, 100%": {
-            opacity: "0.6",
-            filter: "drop-shadow(0 0 6px rgba(217,168,63,0.4))",
-          },
-          "50%": {
-            opacity: "1",
-            filter: "drop-shadow(0 0 18px rgba(217,168,63,0.9))",
-          },
-        },
-        "spin-slow": {
-          to: { transform: "rotate(360deg)" },
-        },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
+      transitionTimingFunction: {
+        standard: "cubic-bezier(0.2, 0, 0, 1)",
+        enter: "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        exit: "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        size: "cubic-bezier(0.65, 0, 0.35, 1)",
       },
-      animation: {
-        "fade-up": "fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both",
-        "scissor-top": "scissor-top 2.4s ease-in-out infinite",
-        "scissor-bottom": "scissor-bottom 2.4s ease-in-out infinite",
-        shimmer: "shimmer 6s linear infinite",
-        float: "float 6s ease-in-out infinite",
-        "pulse-glow": "pulse-glow 2.6s ease-in-out infinite",
-        "spin-slow": "spin-slow 14s linear infinite",
-        marquee: "marquee 30s linear infinite",
+      transitionDuration: {
+        DEFAULT: "200ms",
       },
     },
   },

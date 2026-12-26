@@ -21,12 +21,12 @@ export function Summary({ draft }: { draft: BookingDraft }) {
   ];
 
   return (
-    <aside className="glass-strong flex flex-col gap-5 rounded-2xl p-6">
-      <h3 className="font-display text-lg font-semibold">סיכום ההזמנה</h3>
+    <aside className="border border-border bg-background flex flex-col gap-5 rounded p-6">
+      <h3 className="font-display text-2xl">סיכום ההזמנה</h3>
       <ul className="space-y-3">
         {rows.map((row) => (
           <li key={row.label} className="flex items-center gap-3 text-sm">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <span className="grid size-9 shrink-0 place-items-center rounded bg-primary/10 text-primary">
               <row.icon className="size-4" />
             </span>
             <span className="text-muted-foreground">{row.label}</span>
@@ -42,7 +42,7 @@ export function Summary({ draft }: { draft: BookingDraft }) {
           <div className="divider-gold" />
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">סה״כ לתשלום</span>
-            <span className="font-display text-2xl font-bold text-gold-gradient">
+            <span className="tnum font-display text-3xl text-primary">
               {formatPrice(service.price)}
             </span>
           </div>

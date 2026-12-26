@@ -47,7 +47,7 @@ export function Confirmation({
         </p>
       </div>
 
-      <div className="w-full max-w-md rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 text-right">
+      <div className="w-full max-w-md rounded border border-primary/20 bg-primary/[0.04] p-6 text-right">
         <Row label="שירות" value={service?.name} />
         <Row label="ספר" value={barber?.name} />
         <Row label="תאריך" value={dateLabel} />
