@@ -38,7 +38,7 @@ export function AuthLayout({
           )}
           <p className="mt-6 text-center text-xs text-muted-foreground">
             <Link href="/" className="hover:text-foreground">
-              ← חזרה לדף הבית
+              → חזרה לדף הבית
             </Link>
           </p>
         </div>
