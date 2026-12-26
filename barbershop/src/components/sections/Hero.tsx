@@ -57,7 +57,7 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="relative ms-9 h-[300px] sm:ms-11 sm:h-[420px] md:h-[560px]">
+        <div className="relative ms-9 h-[260px] sm:ms-11 sm:h-[420px] md:h-[560px]">
           <FadeField className="absolute inset-0" />
         </div>
       </div>

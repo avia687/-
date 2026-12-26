@@ -21,24 +21,24 @@ function mulberry32(seed: number) {
 
 function buildStrokes() {
   const rand = mulberry32(120);
-  const rows = 46;
+  const rows = 58;
   let dark = "";
   let light = "";
   for (let r = 0; r < rows; r++) {
-    const t = r / (rows - 1); // 0 top -> 1 bottom
-    // smooth fade: length and density fall off like a #3 -> #0 blend
-    const ease = 1 - Math.pow(t, 1.6);
-    const len = 3 + 30 * ease;
-    const count = Math.round(8 + 34 * ease);
-    const y = 14 + t * (H - 40);
+    const t = r / (rows - 1); // 0 top -> 1 bottom (neckline)
+    // A #3 -> #0 blend: long and dense on top, stubble, then bare skin.
+    const ease = Math.max(0, 1 - Math.pow(t, 1.35));
+    const len = 2 + 16 * ease;
+    const count = Math.round(6 + 64 * ease);
+    const y = 18 + t * (H - 36);
     for (let i = 0; i < count; i++) {
-      const x = (i + rand() * 0.9) * (W / count);
-      const angle = -0.35 + rand() * 0.25; // hair grows at a slight angle
-      const l = len * (0.7 + rand() * 0.5);
+      const x = (i + rand()) * (W / count);
+      const angle = (rand() - 0.5) * 0.7; // hair falls every which way
+      const l = len * (0.6 + rand() * 0.6);
       const dx = Math.sin(angle) * l;
       const dy = -Math.cos(angle) * l;
-      const seg = `M${x.toFixed(1)} ${(y + rand() * 8).toFixed(1)}l${dx.toFixed(1)} ${dy.toFixed(1)}`;
-      if (rand() < 0.55) dark += seg;
+      const seg = `M${x.toFixed(0)} ${(y + rand() * 9).toFixed(0)}l${dx.toFixed(1)} ${dy.toFixed(1)}`;
+      if (rand() < 0.6) dark += seg;
       else light += seg;
     }
   }
@@ -48,18 +48,24 @@ function buildStrokes() {
 const strokes = buildStrokes();
 const guards = ["#3", "#2", "#1", "#½", "#0"];
 
+/** Draws the stroke paths once; the cognac layer reuses them with <use>. */
 function Strokes({ tone }: { tone: "bone" | "cognac" }) {
-  const a = tone === "bone" ? "hsl(40 30% 89% / 0.55)" : "hsl(25 50% 53%)";
-  const b = tone === "bone" ? "hsl(40 30% 89% / 0.22)" : "hsl(25 50% 53% / 0.55)";
+  const bone = tone === "bone";
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="none"
       className="absolute inset-0 h-full w-full"
       aria-hidden
+      fill="none"
+      strokeLinecap="round"
     >
-      <path d={strokes.dark} stroke={a} strokeWidth="1.4" strokeLinecap="round" fill="none" />
-      <path d={strokes.light} stroke={b} strokeWidth="1.1" strokeLinecap="round" fill="none" />
+      <g stroke={bone ? "hsl(40 30% 89% / 0.6)" : "hsl(25 50% 56%)"} strokeWidth="1.3">
+        {bone ? <path id="ff-a" d={strokes.dark} /> : <use href="#ff-a" />}
+      </g>
+      <g stroke={bone ? "hsl(40 30% 89% / 0.25)" : "hsl(25 50% 53% / 0.6)"} strokeWidth="1">
+        {bone ? <path id="ff-b" d={strokes.light} /> : <use href="#ff-b" />}
+      </g>
     </svg>
   );
 }
