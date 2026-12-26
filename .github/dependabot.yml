@@ -3,10 +3,24 @@ updates:
   - package-ecosystem: npm
     directories: ["/client", "/server", "/barbershop", "/bizos", "/flipai"]
     schedule: { interval: weekly, day: sunday }
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    ignore:
+      # eslint majors break eslint-config-next; upgrade eslint together with Next.js
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
     groups:
+      # one weekly PR for all minor and patch updates, across every project
       safe-updates:
+        patterns: ["*"]
         update-types: [minor, patch]
+      # one weekly PR for all major updates (these may need code changes)
+      major-updates:
+        patterns: ["*"]
+        update-types: [major]
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: monthly }
+    groups:
+      # one monthly PR for all workflow action updates
+      actions:
+        patterns: ["*"]
