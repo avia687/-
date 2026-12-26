@@ -26,7 +26,7 @@ export function MarketingHeader() {
         </nav>
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
-          <Link href="/login" className="hidden sm:block">
+          <Link href="/login">
             <Button variant="ghost" size="sm">
               התחברות
             </Button>

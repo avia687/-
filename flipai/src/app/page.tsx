@@ -201,15 +201,15 @@ function AppraisalTag() {
             />
           </div>
           <dl className="mt-3 grid grid-cols-3 text-sm">
-            <div>
+            <div className="flex flex-col items-start">
               <dt className="text-muted-foreground">מהיר</dt>
               <dd className="num font-semibold">₪1,690</dd>
             </div>
-            <div className="text-center">
+            <div className="flex flex-col items-center">
               <dt className="text-primary">מומלץ</dt>
               <dd className="num font-bold">₪1,900</dd>
             </div>
-            <div className="text-end">
+            <div className="flex flex-col items-end">
               <dt className="text-muted-foreground">מקסימום</dt>
               <dd className="num font-semibold">₪2,100</dd>
             </div>

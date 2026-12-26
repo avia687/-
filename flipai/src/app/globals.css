@@ -163,7 +163,7 @@
   }
 
   .glass {
-    background: hsl(var(--background) / 0.85);
+    background: hsl(var(--background) / 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
