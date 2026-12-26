@@ -29,7 +29,7 @@ export async function processAndStore(file: File): Promise<StoredImage> {
 
   const bytes = Buffer.from(await file.arrayBuffer());
 
-  let pipeline: sharp.Sharp;
+  let pipeline: ReturnType<typeof sharp>;
   try {
     pipeline = sharp(bytes, { failOn: "error" }).rotate();
   } catch {
