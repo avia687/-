@@ -43,9 +43,9 @@ export function AppShell({
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 right-0 z-30 hidden w-64 flex-col border-l bg-card lg:flex">
+      <aside className="glass fixed inset-y-3 start-3 z-30 hidden w-64 flex-col rounded-2xl lg:flex">
         <Brand config={config} />
         <nav className="flex-1 space-y-1 overflow-y-auto p-3 scrollbar-thin">
           {nav.map((item) => (
@@ -58,15 +58,16 @@ export function AppShell({
       {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <motion.aside
             initial={{ x: 40, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            className="absolute inset-y-0 right-0 flex w-72 flex-col bg-card"
+            transition={{ duration: 0.3, ease: [0.05, 0.7, 0.1, 1] }}
+            className="glass absolute inset-y-0 start-0 flex w-72 flex-col"
           >
             <div className="flex items-center justify-between p-4">
               <Brand config={config} compact />
-              <button onClick={() => setMobileOpen(false)} className="rounded-md p-2 hover:bg-secondary">
+              <button onClick={() => setMobileOpen(false)} className="press grid size-11 place-items-center rounded-md hover:bg-secondary" aria-label="סגירת תפריט">
                 <X size={18} />
               </button>
             </div>
@@ -81,7 +82,7 @@ export function AppShell({
       )}
 
       {/* Main column */}
-      <div className="lg:pr-64">
+      <div className="lg:ps-[17.5rem]">
         <Topbar
           onMenu={() => setMobileOpen(true)}
           onSearch={() => setSearchOpen(true)}
@@ -90,7 +91,7 @@ export function AppShell({
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t bg-card/95 backdrop-blur lg:hidden">
+      <nav className="glass fixed inset-x-2 bottom-2 z-30 flex items-center justify-around rounded-2xl pb-[env(safe-area-inset-bottom)] lg:hidden">
         {primary.map((item) => {
           const active = pathname.startsWith(item.href);
           return (
@@ -98,7 +99,7 @@ export function AppShell({
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px]",
+                "flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] transition-colors",
                 active ? "text-primary" : "text-muted-foreground",
               )}
             >
@@ -109,7 +110,7 @@ export function AppShell({
         })}
         <button
           onClick={() => setMobileOpen(true)}
-          className="flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] text-muted-foreground"
+          className="flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] text-muted-foreground"
         >
           <Menu size={20} />
           <span>עוד</span>
@@ -123,12 +124,12 @@ export function AppShell({
 
 function Brand({ config, compact }: { config: ReturnType<typeof useBusiness>["config"]; compact?: boolean }) {
   return (
-    <div className={cn("flex items-center gap-2 border-b p-4", compact && "border-0 p-0")}>
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+    <div className={cn("flex items-center gap-2.5 border-b border-foreground/[0.06] p-4", compact && "border-0 p-0")}>
+      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary ring-1 ring-primary/30">
         <Icon name={config.icon} size={18} />
       </div>
       <div className="leading-tight">
-        <p className="text-sm font-semibold">BizOS</p>
+        <p className="text-sm font-bold tracking-wide" dir="ltr">BizOS</p>
         <p className="text-xs text-muted-foreground">{config.label}</p>
       </div>
     </div>
@@ -140,11 +141,13 @@ function NavLink({ item, active }: { item: ReturnType<typeof buildNav>[number]; 
     <Link
       href={item.href}
       className={cn(
-        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-        active ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary",
+        "relative flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+        active
+          ? "bg-primary/10 text-foreground before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-full before:bg-primary"
+          : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
       )}
     >
-      <Icon name={item.icon} size={18} />
+      <Icon name={item.icon} size={18} className={active ? "text-primary" : undefined} />
       {item.label}
     </Link>
   );
@@ -152,19 +155,19 @@ function NavLink({ item, active }: { item: ReturnType<typeof buildNav>[number]; 
 
 function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void }) {
   return (
-    <header className="sticky top-0 z-20 flex items-center gap-2 border-b bg-background/80 px-4 py-3 backdrop-blur sm:px-6">
-      <button onClick={onMenu} className="rounded-md p-2 hover:bg-secondary lg:hidden" aria-label="תפריט">
+    <header className="sticky top-0 z-20 flex items-center gap-2 bg-background/70 px-4 py-3 backdrop-blur-md sm:px-6">
+      <button onClick={onMenu} className="press grid size-11 place-items-center rounded-md hover:bg-secondary lg:hidden" aria-label="תפריט">
         <Menu size={20} />
       </button>
       <button
         onClick={onSearch}
-        className="flex flex-1 items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm text-muted-foreground hover:bg-secondary sm:max-w-xs"
+        className="glass flex h-11 flex-1 items-center gap-2 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:max-w-xs"
       >
         <Search size={16} />
         <span>חיפוש...</span>
-        <kbd className="mr-auto hidden rounded border px-1.5 text-[10px] sm:inline">⌘K</kbd>
+        <kbd className="ms-auto hidden rounded border px-1.5 text-[10px] sm:inline" dir="ltr">⌘K</kbd>
       </button>
-      <div className="mr-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-1">
         <NotificationsMenu />
         <ThemeToggle />
       </div>
@@ -179,7 +182,7 @@ function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="rounded-md p-2 hover:bg-secondary"
+      className="press grid size-11 place-items-center rounded-md hover:bg-secondary"
       aria-label="החלף מצב תצוגה"
     >
       {mounted && theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -195,8 +198,8 @@ function UserFooter({
   roleLabel: string;
 }) {
   return (
-    <div className="flex items-center gap-2 border-t p-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-sm font-semibold">
+    <div className="flex items-center gap-2 border-t border-foreground/[0.06] p-3">
+      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary text-sm font-semibold">
         {(user.name ?? user.email ?? "?").charAt(0).toUpperCase()}
       </div>
       <div className="min-w-0 flex-1 leading-tight">
@@ -205,7 +208,7 @@ function UserFooter({
       </div>
       <button
         onClick={() => signOut({ callbackUrl: "/login" })}
-        className="rounded-md p-2 text-muted-foreground hover:bg-secondary"
+        className="press grid size-11 place-items-center rounded-md text-muted-foreground hover:bg-secondary"
         aria-label="התנתק"
       >
         <LogOut size={16} />

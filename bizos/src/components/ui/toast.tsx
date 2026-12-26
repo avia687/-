@@ -49,7 +49,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                       ? "text-green-500"
                       : t.kind === "error"
                         ? "text-red-500"
-                        : "text-blue-500"
+                        : "text-cyan-400"
                   }
                   size={18}
                 />

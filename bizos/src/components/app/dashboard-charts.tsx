@@ -13,7 +13,9 @@ import {
   XAxis,
 } from "recharts";
 
-const PIE_COLORS = ["#6366f1", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"];
+// Control-room palette: mint signal first, then teal/cyan, amber and sand.
+const PIE_COLORS = ["#3ddc97", "#22b8b0", "#5ab4d6", "#f2b84b", "#d9c7a5", "#e2725b"];
+const SIGNAL = "hsl(var(--primary))";
 
 const axis = { fontSize: 11, stroke: "hsl(var(--muted-foreground))" };
 
@@ -23,8 +25,8 @@ export function RevenueChart({ data }: { data: { label: string; value: number }[
       <AreaChart data={data} margin={{ top: 5, right: 5, left: 5, bottom: 0 }}>
         <defs>
           <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} />
-            <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+            <stop offset="5%" stopColor={SIGNAL} stopOpacity={0.35} />
+            <stop offset="95%" stopColor={SIGNAL} stopOpacity={0} />
           </linearGradient>
         </defs>
         <XAxis dataKey="label" tick={axis} axisLine={false} tickLine={false} />
@@ -32,7 +34,7 @@ export function RevenueChart({ data }: { data: { label: string; value: number }[
           contentStyle={{ borderRadius: 8, border: "1px solid hsl(var(--border))", background: "hsl(var(--card))", fontSize: 12 }}
           formatter={(v: number) => [`₪${v.toLocaleString()}`, "הכנסה"]}
         />
-        <Area type="monotone" dataKey="value" stroke="#6366f1" strokeWidth={2} fill="url(#rev)" />
+        <Area type="monotone" dataKey="value" stroke={SIGNAL} strokeWidth={2} fill="url(#rev)" />
       </AreaChart>
     </ResponsiveContainer>
   );
@@ -48,7 +50,7 @@ export function JobsChart({ data }: { data: { label: string; value: number }[] }
           formatter={(v: number) => [v, "עבודות"]}
           cursor={{ fill: "hsl(var(--secondary))" }}
         />
-        <Bar dataKey="value" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="value" fill="#22b8b0" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -61,7 +63,7 @@ export function DistributionChart({ data }: { data: { name: string; value: numbe
   return (
     <ResponsiveContainer width="100%" height={200}>
       <PieChart>
-        <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={45} outerRadius={75} paddingAngle={2}>
+        <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={45} outerRadius={75} paddingAngle={2} stroke="none">
           {data.map((_, i) => (
             <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
           ))}

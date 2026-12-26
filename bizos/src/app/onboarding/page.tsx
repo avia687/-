@@ -78,7 +78,7 @@ export default function OnboardingPage() {
   const steps = ["ברוכים הבאים", "סוג העסק", "פרטי העסק"];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-secondary px-4 py-8">
+    <div className="min-h-screen px-4 py-8">
       <div className="mx-auto max-w-2xl">
         {/* Progress */}
         <div className="mb-6 flex items-center justify-center gap-2">

@@ -36,6 +36,16 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      transitionTimingFunction: {
+        standard: "cubic-bezier(0.2, 0, 0, 1)",
+        enter: "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        exit: "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        size: "cubic-bezier(0.65, 0, 0.35, 1)",
+      },
+      transitionDuration: { DEFAULT: "200ms" },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -49,8 +59,8 @@ const config: Config = {
         },
       },
       animation: {
-        "fade-in": "fade-in 0.2s ease-out",
-        "slide-up": "slide-up 0.25s ease-out",
+        "fade-in": "fade-in 0.2s cubic-bezier(0.2,0,0,1)",
+        "slide-up": "slide-up 0.3s cubic-bezier(0.05,0.7,0.1,1)",
       },
     },
   },
