@@ -6,7 +6,8 @@ import { QuoteActions } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-export default async function PublicQuotePage({ params }: { params: { token: string } }) {
+export default async function PublicQuotePage({ params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   const quote = await prisma.quote.findUnique({
     where: { publicToken: params.token },
     include: { items: true, customer: true, organization: { include: { profile: true } } },

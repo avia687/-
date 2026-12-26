@@ -33,12 +33,12 @@ describe("multi-tenant isolation (§34.23 / Flow 6)", () => {
   it("blocks reading/patching another org's customer (404, no data leak)", async () => {
     loginAs(b.ownerId);
     const patch = await customerPATCH(jsonRequest(`/api/customers/${a.customerId}`, "PATCH", { name: "hacked" }), {
-      params: { id: a.customerId },
+      params: Promise.resolve({ id: a.customerId }),
     });
     expect(patch.status).toBe(404);
 
     const del = await customerDELETE(jsonRequest(`/api/customers/${a.customerId}`, "DELETE"), {
-      params: { id: a.customerId },
+      params: Promise.resolve({ id: a.customerId }),
     });
     expect(del.status).toBe(404);
   });

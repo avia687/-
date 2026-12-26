@@ -13,7 +13,8 @@ const updateSchema = z.object({
   notes: z.string().max(1000).nullish(),
 });
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("payments:write");
     const existing = await prisma.payment.findFirst({
@@ -37,7 +38,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   }
 }
 
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("payments:write");
     const existing = await prisma.payment.findFirst({

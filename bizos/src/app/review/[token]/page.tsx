@@ -4,7 +4,8 @@ import { ReviewForm } from "./form";
 
 export const dynamic = "force-dynamic";
 
-export default async function PublicReviewPage({ params }: { params: { token: string } }) {
+export default async function PublicReviewPage({ params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   const review = await prisma.review.findUnique({
     where: { publicToken: params.token },
     include: { organization: { include: { profile: true } } },

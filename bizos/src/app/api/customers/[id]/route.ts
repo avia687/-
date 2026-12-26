@@ -22,7 +22,8 @@ async function owned(id: string, organizationId: string) {
   return row;
 }
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("customers:write");
     await owned(params.id, tenant.organizationId);
@@ -38,7 +39,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   }
 }
 
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("customers:write");
     await owned(params.id, tenant.organizationId);

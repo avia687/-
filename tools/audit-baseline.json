@@ -1,11 +1,20 @@
 {
-  "client": [{ "name": "vite", "until": "2027-01-31" }],
-  "barbershop": [{ "name": "next", "until": "2027-01-31" }],
-  "bizos": [
-    { "name": "next", "until": "2027-01-31" },
-    { "name": "vite", "until": "2027-01-31" },
-    { "name": "vitest", "until": "2027-01-31" },
-    { "name": "tinypool", "until": "2027-01-31" }
+  "client": [
+    {
+      "name": "vite",
+      "until": "2027-01-31"
+    }
   ],
-  "flipai": [{ "name": "next", "until": "2027-01-31" }]
+  "barbershop": [
+    {
+      "name": "next",
+      "until": "2027-01-31"
+    }
+  ],
+  "flipai": [
+    {
+      "name": "next",
+      "until": "2027-01-31"
+    }
+  ]
 }

@@ -7,7 +7,8 @@ import { errorResponse } from "@/lib/api";
 // unguessable publicToken. Customers open the link and approve/reject.
 const schema = z.object({ action: z.enum(["approve", "reject"]) });
 
-export async function POST(req: Request, { params }: { params: { token: string } }) {
+export async function POST(req: Request, { params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   try {
     const { action } = schema.parse(await req.json());
     const quote = await prisma.quote.findUnique({ where: { publicToken: params.token } });

@@ -16,7 +16,8 @@ async function ownedJob(id: string, organizationId: string) {
   return job;
 }
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("jobs:read");
     await ownedJob(params.id, tenant.organizationId);
@@ -27,7 +28,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   }
 }
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   try {
     const tenant = await requirePermission("jobs:write");
     await ownedJob(params.id, tenant.organizationId);

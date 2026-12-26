@@ -43,7 +43,7 @@ describe("quote flow (§34.9)", () => {
     loginAs(null);
     const approve = await publicQuotePOST(
       jsonRequest(`/api/public/quote/${quote.publicToken}`, "POST", { action: "approve" }),
-      { params: { token: quote.publicToken } },
+      { params: Promise.resolve({ token: quote.publicToken }) },
     );
     expect(approve.status).toBe(200);
     const fresh = await prisma.quote.findUnique({ where: { id: quote.id } });
