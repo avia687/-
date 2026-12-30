@@ -3,53 +3,111 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * BizOS — "חדר הבקרה" (the control room)
+   * Deep teal ink, frosted glass panels, one mint signal for what needs
+   * attention or action. Amber only for money owed / warnings.
+   * Motion tokens follow the motion guide: 100/200/300ms, cap 400.
+   */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 180 18% 95%;
+    --foreground: 195 32% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 243 75% 59%;
+    --card-foreground: 195 32% 10%;
+    --primary: 166 72% 28%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 243 75% 96%;
-    --accent-foreground: 243 75% 40%;
-    --destructive: 0 72% 51%;
+    --secondary: 180 16% 90%;
+    --secondary-foreground: 195 32% 12%;
+    --muted: 180 16% 91%;
+    --muted-foreground: 192 10% 38%;
+    --accent: 166 45% 90%;
+    --accent-foreground: 166 72% 22%;
+    --destructive: 2 70% 46%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 243 75% 59%;
-    --radius: 0.75rem;
+    --warning: 36 90% 42%;
+    --border: 185 16% 84%;
+    --input: 185 16% 80%;
+    --ring: 166 72% 28%;
+    --radius: 0.625rem;
+
+    --glass: 0 0% 100%;
+    --glass-alpha: 0.78;
+    --glow-1: 172 60% 40%;
+    --glow-2: 196 60% 45%;
+
+    --mk-fast: 100ms;
+    --mk-base: 200ms;
+    --mk-slow: 300ms;
+    --mk-max: 400ms;
+    --mk-ease: cubic-bezier(0.2, 0, 0, 1);
+    --mk-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --mk-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --mk-size: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 96%;
-    --card: 222 44% 12%;
-    --card-foreground: 210 40% 96%;
-    --primary: 243 75% 66%;
-    --primary-foreground: 222 47% 8%;
-    --secondary: 217 33% 18%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217 33% 18%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 243 40% 22%;
-    --accent-foreground: 243 75% 85%;
-    --destructive: 0 63% 45%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 20%;
-    --input: 217 33% 22%;
-    --ring: 243 75% 66%;
+    --background: 192 32% 6%;
+    --foreground: 175 18% 92%;
+    --card: 190 26% 10%;
+    --card-foreground: 175 18% 92%;
+    --primary: 158 66% 52%;
+    --primary-foreground: 192 40% 7%;
+    --secondary: 190 22% 14%;
+    --secondary-foreground: 175 18% 92%;
+    --muted: 190 22% 13%;
+    --muted-foreground: 186 10% 63%;
+    --accent: 166 40% 15%;
+    --accent-foreground: 158 66% 70%;
+    --destructive: 4 72% 60%;
+    --destructive-foreground: 192 40% 7%;
+    --warning: 38 92% 60%;
+    --border: 186 22% 17%;
+    --input: 186 22% 21%;
+    --ring: 158 66% 52%;
+
+    --glass: 190 30% 12%;
+    --glass-alpha: 0.55;
+    --glow-1: 168 70% 30%;
+    --glow-2: 196 70% 28%;
   }
 
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Room light: two soft teal pools in the corners, fixed behind the glass */
+    background-image:
+      radial-gradient(60rem 40rem at 100% -10%, hsl(var(--glow-1) / 0.22), transparent 60%),
+      radial-gradient(50rem 36rem at 0% 110%, hsl(var(--glow-2) / 0.16), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Frosted glass panel: the system's one surface */
+  .glass {
+    background: hsl(var(--glass) / var(--glass-alpha));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid hsl(var(--foreground) / 0.08);
+  }
+
+  .press {
+    transition: transform var(--mk-base) var(--mk-ease);
+  }
+  .press:active {
+    transform: scale(0.97);
+    transition-duration: var(--mk-fast);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -60,5 +118,16 @@
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
     @apply rounded-full bg-border;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -35,7 +35,7 @@ export default function JoinPage({ params: paramsPromise }: { params: Promise<{ 
     <div className="flex min-h-screen items-center justify-center bg-secondary px-4" dir="rtl">
       <Card className="w-full max-w-sm">
         <CardContent className="pt-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
             <Users size={22} />
           </div>
           <h1 className="text-xl font-bold">הצטרפות לצוות</h1>

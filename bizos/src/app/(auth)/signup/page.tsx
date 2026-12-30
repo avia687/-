@@ -42,7 +42,7 @@ export default function SignupPage() {
     <Card>
       <CardContent className="pt-6">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
             <Sparkles size={22} />
           </div>
           <h1 className="text-xl font-bold">פתיחת חשבון</h1>
